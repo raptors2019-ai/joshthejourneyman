@@ -28,7 +28,7 @@ const stories = [
     title: "One interview led to two teams",
     paragraphs: [
       "I asked the sales team to walk me through the slowest part of preparing a proposal. The numbers were already in a spreadsheet. Reps still had to copy them into documents and type them into HubSpot again.",
-      "I built a tool around the spreadsheet they knew. It generated the proposal, statement of work and services agreement, then updated the deal in HubSpot. Prep fell from an estimated 25–30 minutes to a measured median of 1.2 minutes.",
+      "I built a tool around the spreadsheet they knew. It generated the proposal, statement of work and services agreement, then updated the deal in HubSpot. Prep fell from an estimated 25–30 minutes to a measured median of 1.2 minutes. At that pace, I estimate the team saves 40–48 hours for every 100 proposals.",
       "I adapted the tool for a second sales team. With pricing and proposal details recorded consistently in HubSpot, both teams had better data to study which deals moved forward and where to improve their sales process.",
     ],
     takeaway:
@@ -62,9 +62,10 @@ const stories = [
     name: "Customer support",
     title: "What counted as a good answer?",
     paragraphs: [
-      "I built an agent that worked with Rovo, the AI assistant in our support system, to search past tickets and surface answers that met the customer care team’s criteria.",
+      "I built an agent that worked with Rovo, the AI assistant in Jira, to search past support tickets and surface answers that met the customer care team’s criteria.",
       "The turning point came in weekly conversations with the reps. Together we picked real tickets and agreed on what an excellent answer looked like for each one. Those examples became our gold standard for testing.",
-      "We compared approaches against the same examples, reviewed misses and added corrections to the next round of tests. When Rovo outperformed my own search tool, I switched. In the pilot, reps received automatically drafted answers for about 20% of tickets.",
+      "We compared approaches against the same examples, reviewed misses and added corrections to the next round of tests. When Rovo outperformed my own search tool, I switched.",
+      "In the pilot, the agent drafted notes for about 20% of tickets. In a blind evaluation, 76% of the notes were judged correct or partly correct. No notes were flagged as unsafe.",
     ],
     takeaway:
       "The team’s examples gave me a way to tell whether each experiment actually made the answers better.",
