@@ -9,9 +9,9 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="container mx-auto py-12 px-4 max-w-4xl">
-      <h1 className="text-4xl font-bold mb-8 text-center text-blue-700">
-        About Me
+    <div className="reading about">
+      <h1 className="text-4xl font-bold mb-8  text-blue-700">
+        About Josh
       </h1>
 
       <section className="mb-12">
@@ -112,7 +112,7 @@ export default function AboutPage() {
         </ul>
       </section>
 
-      <p className="text-lg text-center text-gray-600">
+      <p className="text-lg  text-gray-600">
         If you&apos;re hiring for AI enablement, forward deployed or AI product
         roles, or want help getting your team to use AI, I&apos;d love to talk.
       </p>

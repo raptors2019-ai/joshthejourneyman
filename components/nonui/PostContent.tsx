@@ -165,9 +165,6 @@ export default function PostContent({ post }: { post: Post }) {
                   </Badge>
                 ))}
               </div>
-              <CardTitle className="text-3xl text-blue-700">
-                {post.title}
-              </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="prose lg:prose-xl text-gray-600">

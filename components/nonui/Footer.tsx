@@ -1,14 +1,30 @@
-const Footer = () => {
+import { ArrowUpRight, Github, Linkedin, ArrowUp } from "lucide-react";
+
+export default function Footer() {
   return (
-    <footer className="py-4 text-center text-sm text-gray-600 bg-white border-t border-blue-100">
-      <div className="container mx-auto px-4 flex justify-center items-center">
-        <span>
-          © {new Date().getFullYear()} Joshua Singarayer. Built with Next.js
-          and Sanity.
-        </span>
+    <footer id="contact">
+      <div className="wrap">
+        <p className="eyebrow">Contact</p>
+        <h2>Let’s build together.</h2>
+        <a className="email" href="mailto:joshuasingarayer@gmail.com">
+          joshuasingarayer@gmail.com <ArrowUpRight />
+        </a>
+        <div className="footline">
+          <span>© {new Date().getFullYear()} Josh Singarayer</span>
+          <a href="https://github.com/raptors2019-ai" aria-label="GitHub">
+            <Github />
+          </a>
+          <a
+            href="https://www.linkedin.com/in/joshuasingarayer/"
+            aria-label="LinkedIn"
+          >
+            <Linkedin />
+          </a>
+          <a href="#top" aria-label="Back to top">
+            <ArrowUp />
+          </a>
+        </div>
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}

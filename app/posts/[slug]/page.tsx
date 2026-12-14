@@ -3,7 +3,8 @@ import { client, urlFor } from "@/lib/sanity";
 import { notFound } from "next/navigation"; // Add this import
 import Link from "next/link";
 
-import React from "react";
+import Markdown from "react-markdown";
+import { articles } from "@/lib/articles";
 import { PortableTextBlock } from "@portabletext/types";
 import PostContent from "@/components/nonui/PostContent";
 
@@ -11,6 +12,7 @@ interface Post {
   title: string;
   slug: { current: string; _type: "slug" };
   summary?: string;
+  markdown?: string;
   description: PortableTextBlock[];
   videoUrl?: string;
   techStack?: string[];
@@ -29,6 +31,12 @@ interface Post {
 
 // Ensure the return type of getPost is explicitly a Promise that resolves to Post or null
 async function getPost(slug: string): Promise<Post | null> {
+  if (!client) {
+    const article = (await articles()).find((item) => item.slug === slug);
+    return article
+      ? { ...article, slug: { current: slug, _type: "slug" }, description: [] }
+      : null;
+  }
   const query = `*[_type == "post" && slug.current == $slug][0] {
     title,
     summary,
@@ -46,9 +54,7 @@ async function getPost(slug: string): Promise<Post | null> {
 }
 
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
-  const query = `*[_type == "post"] { "slug": slug.current }`;
-  const posts: { slug: string }[] = await client.fetch(query);
-  return posts.map((post) => ({ slug: post.slug }));
+  return (await articles()).map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({
@@ -83,34 +89,18 @@ export default async function PostPage({
   }
 
   return (
-    <div className="container mx-auto py-12 px-4 max-w-4xl">
-      <nav aria-label="breadcrumb" className="mb-6">
-        <ol className="flex space-x-2 text-sm text-gray-600">
-          <li>
-            <Link href="/" className="text-blue-700 hover:underline">
-              Home
-            </Link>
-          </li>
-          <li>/</li>
-          <li>
-            <Link href="/" className="text-blue-700 hover:underline">
-              Projects
-            </Link>
-          </li>
-          <li>/</li>
-          <li className="text-gray-600">{post.title}</li>
-        </ol>
-      </nav>
-      <Link
-        href="/"
-        className="text-blue-700 hover:underline mb-6 block"
-        aria-label="Back to home"
-      >
-        ← Back to Home
+    <article className="reading">
+      <Link className="eyebrow" href="/#writing">
+        ← All writing
       </Link>
-      <PostContent post={post} />
-    </div>
+      <h1>{post.title}</h1>
+      {post.markdown ? (
+        <Markdown>{post.markdown}</Markdown>
+      ) : (
+        <PostContent post={post} />
+      )}
+    </article>
   );
 }
 
-export const revalidate = 300; // Revalidate every 5 minutes
+export const revalidate = 300;
