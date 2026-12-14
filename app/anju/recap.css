@@ -42,7 +42,7 @@
 }
 .threads path {
   stroke-dasharray: 680;
-  animation: drawLine 1.7s ease-out;
+  animation: drawLine 1.2s cubic-bezier(0.22, 0.7, 0.25, 1) backwards;
 }
 @keyframes drawLine {
   from {
@@ -144,5 +144,34 @@
   .chapters section {
     padding-top: 36px;
     margin-top: 44px;
+  }
+}
+.storyGrid aside a {
+  position: relative;
+  transition:
+    transform 0.24s ease-out,
+    color 0.2s;
+}
+.storyGrid aside a::before {
+  content: "";
+  position: absolute;
+  left: -16px;
+  width: 7px;
+  height: 7px;
+  background: #fb4724;
+  border-radius: 50%;
+  transform: scale(0);
+  transition: transform 0.25s ease-out;
+}
+.storyGrid aside a[aria-current] {
+  transform: translateX(8px);
+  color: #a83013;
+}
+.storyGrid aside a[aria-current]::before {
+  transform: scale(1);
+}
+@media (max-height: 540px) {
+  .storyGrid aside {
+    position: static;
   }
 }

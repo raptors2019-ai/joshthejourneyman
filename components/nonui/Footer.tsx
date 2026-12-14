@@ -1,3 +1,4 @@
+import { email, emailLink } from "@/lib/contact";
 import { ArrowUpRight, Github, Linkedin, ArrowUp } from "lucide-react";
 
 export default function Footer() {
@@ -6,8 +7,8 @@ export default function Footer() {
       <div className="wrap">
         <p className="eyebrow">Contact</p>
         <h2>Let’s build together.</h2>
-        <a className="email" href="mailto:joshuasingarayer@gmail.com">
-          joshuasingarayer@gmail.com <ArrowUpRight />
+        <a className="email" href={emailLink}>
+          {email} <ArrowUpRight />
         </a>
         <div className="footline">
           <span>© {new Date().getFullYear()} Josh Singarayer</span>

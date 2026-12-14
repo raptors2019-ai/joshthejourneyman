@@ -51,9 +51,11 @@ body:has(.concept) > :is(.mast, footer) {
   font: bold 38px/1 var(--display);
   letter-spacing: -0.09em;
 }
-.wordmark b {
+.wordmark .asterisk {
   color: var(--accent-color);
-  font: 48px/1 Arial;
+  width: 42px;
+  height: 42px;
+  transition: transform 0.48s cubic-bezier(0.2, 0.75, 0.25, 1);
 }
 .concept nav a:hover,
 .concept summary:hover,
@@ -107,19 +109,19 @@ body:has(.concept) > :is(.mast, footer) {
   height: 44px;
   padding: 10px;
   border-radius: 50%;
-  transition: rotate 0.35s;
+  transition: translate 0.25s;
 }
 .edition .jump:hover svg {
-  rotate: -45deg;
+  translate: 0 3px;
 }
 .print {
   position: relative;
   translate: var(--dx, 0px) var(--dy, 0px);
-  transition: translate 0.4s ease-out;
+  transition: translate 0.42s ease-out;
 }
 .print img {
   position: relative;
-  animation: drift 7s ease-in-out infinite;
+  animation: drift 11s ease-in-out infinite;
   width: 100%;
 }
 .print i {
@@ -130,16 +132,16 @@ body:has(.concept) > :is(.mast, footer) {
   aspect-ratio: 1;
   top: 10%;
   right: -6%;
-  translate: calc(-2 * var(--dx, 0px)) calc(-2 * var(--dy, 0px));
+  translate: calc(-1.45 * var(--dx, 0px)) calc(-1.45 * var(--dy, 0px));
   transition: translate 0.4s;
 }
 @keyframes drift {
   0%,
   100% {
-    transform: rotate(-4deg);
+    transform: rotate(-2deg);
   }
   50% {
-    transform: translateY(-2%) rotate(1deg);
+    transform: translateY(-1.25%) rotate(0.5deg);
   }
 }
 .stopped .print,
@@ -326,8 +328,9 @@ body:has(.concept) > :is(.mast, footer) {
   .concept nav .wordmark {
     font-size: 24px;
   }
-  .wordmark b {
-    font-size: 28px;
+  .wordmark .asterisk {
+    width: 28px;
+    height: 28px;
   }
   .signal nav .wordmark {
     font-size: 0;

@@ -1,3 +1,4 @@
+import Contents from "./Contents";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import "./recap.css";
@@ -97,6 +98,7 @@ export default function Anju() {
               stroke="#191915"
               fill="none"
               strokeWidth="1.8"
+              style={{ animationDelay: i * 12 + "ms" }}
             />
           ))}
           {[0, 1, 2, 3, 4].map((i) => (
@@ -111,17 +113,17 @@ export default function Anju() {
         </a>
       </div>
       <div className="storyGrid">
-        <aside>
-          <div className="rubric">In this story</div>
-          {stories.map((s, i) => (
-            <a href={"#" + s.id} key={s.id}>
-              0{i + 1} &nbsp; {s.name}
-            </a>
-          ))}
-          <a href="#process">Changing how we shipped</a>
-          <a href="#enablement">Helping other people build</a>
-          <a href="#next">Looking ahead ↗</a>
-        </aside>
+        <Contents
+          links={[
+            ...stories.map((s, i) => ({
+              id: s.id,
+              label: `0${i + 1}  ${s.name}`,
+            })),
+            { id: "process", label: "Changing how we shipped" },
+            { id: "enablement", label: "Helping other people build" },
+            { id: "next", label: "Looking ahead ↗" },
+          ]}
+        />
         <div className="chapters" id="intro">
           <p>
             Over ten months as AI Product Owner, I worked on five projects
