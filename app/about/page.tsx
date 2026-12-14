@@ -2,9 +2,9 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "About Josh | Product Manager & AI Builder",
+  title: "About Josh | AI Enabler & Forward Deployed Builder",
   description:
-    "Learn about Josh Singarayer&apos;s transition from business analyst to PM, building AI-powered products and testing hypotheses with real users.",
+    "Josh Singarayer helps teams adopt AI by building tools next to the people who use them, and measuring whether they work.",
 };
 
 export default function AboutPage() {
@@ -16,21 +16,72 @@ export default function AboutPage() {
 
       <section className="mb-12">
         <p className="text-lg mb-6 text-gray-600">
-          Hi, I&apos;m Josh—a business analyst transitioning into Product Management.
-          I believe the best way to understand PM is by building: creating products
-          that solve real problems, testing hypotheses with users, and learning what&apos;s
-          actually possible with emerging technologies like AI. My background in business
-          analysis taught me to think critically about problems; now I&apos;m learning to
-          think strategically about solutions through hands-on product experimentation.
+          Hi, I&apos;m Josh. I help teams actually use AI. My background is
+          business analysis, and in 2026 I was AI Product Owner at Anju
+          Software, a clinical-trial software company. Over ten months I found
+          manual, repetitive work in sales, data operations, customer support
+          and compliance, then designed, built, shipped and ran the tools that
+          removed it.
+        </p>
+        <p className="text-lg mb-6 text-gray-600">
+          A proposal generator cut proposal prep from an estimated 25 to 30
+          minutes to a median of 1.2 minutes. A rebuilt mapping tool with
+          AI-assisted suggestions raised weekly throughput by about a third,
+          with 98% of its decisions standing unchanged in production. A support
+          agent posts researched internal notes on new tickets, judged right or
+          partly right 76% of the time by a blind judge, with zero unsafe
+          notes.
+        </p>
+        <p className="text-lg mb-6 text-gray-600">
+          Outside work I build with the newest models: a video editor where
+          Grok, Claude and ChatGPT each have a job, and a guide that teaches
+          non-technical people to work with Claude Code.
         </p>
       </section>
 
       <section className="mb-12">
         <h2 className="text-3xl font-bold mb-4 text-blue-700">
-          My Product Philosophy
+          What I&apos;ve Learned Shipping AI
+        </h2>
+        <div className="space-y-6 text-gray-600">
+          <div>
+            <p className="font-semibold text-lg text-blue-700 mb-2">Drop your own solution when the evidence says so</p>
+            <p className="text-lg">
+              I spent months on a research console for support reps. A
+              116-ticket head-to-head showed the vendor&apos;s built-in assistant
+              right or partly right 78% of the time against 45% for mine, and
+              reps wanted one answer inside the tool they already use. I rebuilt
+              around the vendor&apos;s assistant and kept my work for evaluation.
+            </p>
+          </div>
+          <div>
+            <p className="font-semibold text-lg text-blue-700 mb-2">Know when not to automate</p>
+            <p className="text-lg">
+              Stakeholders asked whether confident suggestions could be approved
+              automatically. Backtests never reached 95% precision, so the tool
+              keeps a person on every decision and uses AI to pre-select. The
+              share of terms the analyst had to search for by hand fell from 32%
+              to 12%.
+            </p>
+          </div>
+          <div>
+            <p className="font-semibold text-lg text-blue-700 mb-2">Build on the seam</p>
+            <p className="text-lg">
+              Instead of replacing a legacy data pipeline, I read its source,
+              found exactly how it stored decisions, and built the new tool on
+              the same tables. A risky platform rewrite became a contained tool
+              swap.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="mb-12">
+        <h2 className="text-3xl font-bold mb-4 text-blue-700">
+          Where It Started
         </h2>
         <p className="text-lg mb-6 text-gray-600">
-          I learn best by shipping. Two major projects shaped my thinking about AI and product:
+          Before Anju, two side projects taught me what LLMs can and can&apos;t do:
         </p>
         <div className="space-y-6 text-gray-600">
           <div>
@@ -49,54 +100,21 @@ export default function AboutPage() {
       </section>
 
       <section className="mb-12">
-        <h2 className="text-3xl font-bold mb-4 text-blue-700">
-          PM Skills I&apos;m Demonstrating
-        </h2>
-        <div className="space-y-4 text-gray-600">
-          <div>
-            <p className="font-semibold text-blue-700 mb-2">🔍 Product Discovery</p>
-            <p className="text-lg">Found real user problems: &quot;How do I learn chess strategy?&quot; and &quot;Where do I find trustworthy Islamic guidance?&quot; Built solutions, not features.</p>
-          </div>
-          <div>
-            <p className="font-semibold text-blue-700 mb-2">📊 Hypothesis-Driven Development</p>
-            <p className="text-lg">Test assumptions with code. My LLM strategy hypothesis failed, but that failure informed a better product. Iterated based on evidence, not ego.</p>
-          </div>
-          <div>
-            <p className="font-semibold text-blue-700 mb-2">📈 Metrics That Matter</p>
-            <p className="text-lg">Tracked what matters: query optimization (40% accuracy improvement), user feedback loops, and clear success metrics for each product goal.</p>
-          </div>
-          <div>
-            <p className="font-semibold text-blue-700 mb-2">⚙️ Technical Execution</p>
-            <p className="text-lg">Full-stack monorepos: NestJS backends, Next.js frontends, vector databases, API integrations. Can translate strategy into shipped code.</p>
-          </div>
-          <div>
-            <p className="font-semibold text-blue-700 mb-2">🧠 Learning Agility in Emerging Tech</p>
-            <p className="text-lg">Mastered RAG, prompt engineering, vector databases, and LLM integration—not through courses, but by shipping products that required these skills.</p>
-          </div>
-        </div>
-      </section>
-
-      <section className="mb-12">
-        <h2 className="text-3xl font-bold mb-4 text-blue-700">Looking Ahead</h2>
+        <h2 className="text-3xl font-bold mb-4 text-blue-700">What I&apos;m Looking For</h2>
         <p className="text-lg mb-6 text-gray-600">
-          I&apos;m excited about my transition into Product Management. I&apos;m looking for roles where I can:
+          AI enablement and forward deployed roles, where I can:
         </p>
         <ul className="list-disc list-inside space-y-2 text-lg text-gray-600">
-          <li>Bridge technical and business teams—I speak both languages</li>
-          <li>Shape products in the AI space—understanding both possibilities and real limitations</li>
-          <li>Learn from experienced PMs while bringing hands-on product-building skills</li>
-          <li>Build products that solve real problems for real users</li>
+          <li>Work directly with the people and customers who will use what I build</li>
+          <li>Get non-technical teams confident with AI agents like Claude Code</li>
+          <li>Ship fast, then stay to measure and improve</li>
+          <li>Be honest about what AI can and can&apos;t do yet</li>
         </ul>
-        <p className="text-lg mt-6 text-gray-600">
-          If you&apos;re working on AI products or building a team that values PM candidates who can think strategically and execute technically, I&apos;d love to talk.
-        </p>
       </section>
 
       <p className="text-lg text-center text-gray-600">
-        Whether you&apos;re hiring for a PM role, building AI products, or just want to discuss
-        product strategy and AI capabilities, I&apos;m always open to conversations.
-        <br className="mt-2" />
-        <span className="font-semibold">Let&apos;s talk about products.</span>
+        If you&apos;re hiring for AI enablement, forward deployed or AI product
+        roles, or want help getting your team to use AI, I&apos;d love to talk.
       </p>
     </div>
   );

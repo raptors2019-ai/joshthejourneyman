@@ -3,12 +3,11 @@
 import { useEffect, useState } from "react";
 
 const words = [
-  "experiment.",
-  "validate.",
+  "build with AI.",
+  "deploy.",
+  "enable teams.",
+  "measure.",
   "ship.",
-  "iterate.",
-  "discover.",
-  "solve.",
 ];
 
 export default function TypingEffect() {

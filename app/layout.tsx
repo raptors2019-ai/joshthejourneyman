@@ -20,13 +20,13 @@ const geistMono = Geist_Mono({
 
 // Updated metadata for SEO and social sharing (customize with your details)
 export const metadata: Metadata = {
-  title: "Josh's Developer Portfolio",
+  title: "Josh Singarayer | AI Enabler & Forward Deployed Builder",
   description:
-    "Showcasing projects built with TypeScript, Next.js, Tailwind, and more. Available for hire.",
+    "I help teams actually use AI: tools shipped for sales, data operations, support and compliance, built with Claude, Claude Code and the latest models.",
   openGraph: {
-    title: "Joshua Singarayer's Portfolio",
+    title: "Joshua Singarayer | AI Enabler & Forward Deployed Builder",
     description:
-      "Interactive web apps and projects by a passionate front-end developer.",
+      "Tools that teams use every week, built with Claude, Claude Code and the latest models, and measured against a baseline.",
     url: "https://joshthejourneyman.netlify.app/", // Replace with your deployed URL (e.g., Netlify)
     siteName: "Joshua Singarayer's Portfolio",
     images: [
