@@ -1,0 +1,340 @@
+.publication {
+  --paper: #f5f2e9;
+}
+.publication .spread p {
+  max-width: 24em;
+}
+.publication .launch {
+  display: flex;
+  align-items: center;
+  gap: 2em;
+  margin-top: 2.4vw;
+  font-weight: 600;
+}
+.publication .jump {
+  margin: 0;
+}
+.publication .spread .caption:before {
+  content: "";
+  display: inline-block;
+  background: var(--accent-color);
+  width: 10px;
+  height: 10px;
+  border-radius: 100%;
+  margin-right: 10px;
+}
+.publication .spread {
+  min-height: calc(96svh - 161px);
+}
+.year {
+  background: #191916;
+  color: var(--paper);
+  padding: 8vw 5.4% 6vw;
+}
+.annual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9vw;
+  align-items: start;
+}
+.yearTitle {
+  position: sticky;
+  top: 12vh;
+}
+.publication h2 {
+  font: 400 clamp(66px, 8.5vw, 165px) / 0.88 var(--display);
+  letter-spacing: -0.075em;
+  margin: 3vw 0;
+}
+.publication h2 em {
+  font-weight: 400;
+}
+.yearTitle em,
+.year .caption,
+.stat {
+  color: #ff623c;
+}
+.year p,
+.folio p {
+  font-size: clamp(17px, 1.4vw, 25px);
+  line-height: 1.5;
+  letter-spacing: -0.018em;
+  max-width: 34em;
+}
+.year p {
+  color: #d3d1c8;
+}
+.tally {
+  display: flex;
+  gap: 3vw;
+  margin-top: 3vw;
+  border-top: 1px solid #ffffff45;
+  padding-top: 1.5vw;
+  font-size: clamp(14px, 1.1vw, 21px);
+}
+.tally b {
+  display: block;
+  font: italic clamp(40px, 4vw, 72px) / 1.15 var(--display);
+}
+.figures article {
+  border-top: 1px solid #ffffff45;
+  padding: 2vw 0 5vw;
+}
+.stat {
+  font: 400 clamp(96px, 11vw, 220px) / 1 var(--display);
+  letter-spacing: -0.085em;
+}
+.stat i {
+  font-size: 0.55em;
+  letter-spacing: -0.07em;
+  margin-left: 0.1em;
+}
+.publication .figures h3 {
+  font: 500 clamp(22px, 2.2vw, 40px) / 1.2 var(--font-geist-sans);
+  letter-spacing: -0.04em;
+  margin: 1.4vw 0 0.8vw;
+  max-width: none;
+}
+.lesson {
+  border-top: 1px solid #ffffff45;
+  padding-top: 4vw;
+  display: grid;
+  grid-template-columns: 27% 1fr;
+}
+.lesson p {
+  color: var(--paper);
+  font: 400 clamp(30px, 3vw, 62px) / 1.1 var(--display);
+  letter-spacing: -0.035em;
+}
+.folio {
+  margin: 0 5.4%;
+  padding: 7vw 0;
+  border-bottom: 1px solid var(--rule);
+}
+.chooser {
+  display: flex;
+  gap: 3vw;
+  border-block: 1px solid var(--rule);
+}
+.chooser button {
+  border: 0;
+  border-radius: 0;
+  padding: 22px 0;
+  font-size: clamp(16px, 1.4vw, 24px);
+  font-weight: 550;
+  gap: 12px;
+}
+.chooser button span {
+  font: 12px var(--font-geist-mono);
+}
+.chooser button[aria-pressed="true"],
+.chooser button:hover {
+  box-shadow: inset 0 -4px var(--accent-color);
+}
+.feature {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  align-items: center;
+  gap: 5vw;
+  margin-top: 3.5vw;
+  animation: ink 0.45s ease-out;
+}
+.feature h3 {
+  font: 400 clamp(37px, 4vw, 80px) / 0.98 var(--display);
+  max-width: none;
+  letter-spacing: -0.055em;
+  margin: 1.6vw 0;
+}
+.feature a,
+.publication .colophon a {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+}
+.feature a {
+  margin-top: 22px;
+  font-weight: 650;
+  border-bottom: 1px solid;
+}
+.proof {
+  background: #e3dfd4;
+  padding: 3.3vw;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.52;
+}
+.proof img,
+.timeline {
+  width: 100%;
+  box-shadow: 0 12px 30px #27211a26;
+}
+.timeline {
+  position: relative;
+  background: #20201f;
+  color: white;
+  padding: 7%;
+  overflow: hidden;
+}
+.timeline .caption {
+  margin-bottom: 7%;
+}
+.track {
+  display: flex;
+  align-items: center;
+  padding: 3% 0;
+  border-top: 1px solid #ffffff40;
+  font-size: clamp(10px, 1vw, 20px);
+}
+.track span {
+  width: 37%;
+}
+.track i {
+  width: 32%;
+  height: 2em;
+  background: #ff623c;
+}
+.track:nth-child(3) i {
+  background: #d4c4ff;
+}
+.track:last-child i {
+  background: #ffe08a;
+}
+.timeline:after {
+  content: "";
+  position: absolute;
+  left: 40%;
+  top: 29%;
+  height: 64%;
+  width: 2px;
+  background: white;
+  animation: scrub 4s ease-in-out both;
+}
+@keyframes scrub {
+  to {
+    left: 88%;
+  }
+}
+.publication .essay {
+  justify-content: space-between;
+  padding: 3vw 0;
+}
+.publication .essay h3 {
+  max-width: 28em;
+}
+.publication .essay p {
+  max-width: 54em;
+  font-size: clamp(16px, 1.15vw, 21px);
+  margin-top: 1em;
+  color: #55534f;
+}
+.publication .essay svg {
+  width: 32px;
+  height: 32px;
+}
+.publication #reach {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.publication #reach .contactActions {
+  margin: 3vw 0 6vw;
+}
+.publication #reach .colophon a {
+  font: inherit;
+  margin: 0;
+}
+@keyframes ink {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+@supports (animation-timeline: view()) {
+  .publication:not(:has(.stopped)) :is(.stat, .lesson p, .folio h2) {
+    animation: ink linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 90%;
+  }
+}
+@media (max-width: 760px) {
+  .annual,
+  .feature,
+  .lesson {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+  .yearTitle {
+    position: static;
+  }
+  .year,
+  .folio {
+    padding-block: 64px;
+  }
+  .publication .spread {
+    min-height: auto;
+  }
+  .publication .launch {
+    margin-top: 20px;
+    font-size: 14px;
+  }
+  .publication h2 {
+    margin: 26px 0 32px;
+  }
+  .tally {
+    margin-top: 30px;
+    padding-top: 16px;
+    justify-content: space-between;
+  }
+  .figures article {
+    padding: 24px 0 40px;
+  }
+  .publication .figures h3 {
+    margin: 12px 0;
+  }
+  .lesson {
+    padding-top: 30px;
+    gap: 18px;
+  }
+  .chooser {
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .chooser button {
+    font-size: 14px;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    line-height: 1.2;
+    padding: 14px 0;
+  }
+  .feature {
+    margin-top: 26px;
+  }
+  .feature h3 {
+    margin: 16px 0;
+  }
+  .proof {
+    padding: 5vw;
+  }
+  .publication .essay {
+    padding: 26px 0;
+    align-items: flex-start;
+  }
+  .publication .essay svg {
+    width: 22px;
+  }
+  .publication #reach .contactActions {
+    margin: 32px 0;
+  }
+  .publication nav {
+    gap: 3vw;
+  }
+}
+.readRecap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #ff8969;
+  margin-top: 28px;
+  font-weight: 600;
+  border-bottom: 1px solid;
+}

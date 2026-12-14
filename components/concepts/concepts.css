@@ -1,0 +1,404 @@
+body:has(.concept) > :is(.mast, footer) {
+  display: none;
+}
+.concept {
+  --accent-color: #fd431d;
+  --rule: #201f1d55;
+  --display: "Times New Roman", Times, serif;
+  background: #f5f2e9;
+  color: #1b1b18;
+  overflow: clip;
+}
+.concept.signal {
+  --accent-color: #83dfff;
+  --rule: #ffffff30;
+  --display: var(--font-geist-sans);
+  color: #f4f7ff;
+  background: #030711;
+}
+.concept .stage {
+  position: relative;
+  isolation: isolate;
+  padding: 0 5.4%;
+}
+.concept nav,
+.concept nav a,
+.concept button,
+.concept .jump,
+.colophon,
+.deck,
+.concept .essay,
+.versions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.concept nav {
+  height: 96px;
+  gap: 3vw;
+  font-size: 16px;
+  font-weight: 550;
+}
+.concept nav .wordmark {
+  margin-right: auto;
+  font-size: 22px;
+  letter-spacing: -0.05em;
+}
+.edition nav {
+  border-bottom: 1.5px solid;
+}
+.edition nav .wordmark {
+  font: bold 38px/1 var(--display);
+  letter-spacing: -0.09em;
+}
+.wordmark b {
+  color: var(--accent-color);
+  font: 48px/1 Arial;
+}
+.concept nav a:hover,
+.concept summary:hover,
+.concept .essay:hover,
+.concept a:not(.jump):hover {
+  color: var(--accent-color);
+}
+.caption,
+.concept summary span,
+.versions,
+.concept sup {
+  font: 500 clamp(11px, 0.9vw, 16px) / 1.5 var(--font-geist-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.spread {
+  display: grid;
+  grid-template-columns: 54% 46%;
+  align-items: center;
+  padding: 4.5vw 0;
+  min-height: calc(95svh - 155px);
+}
+.spread h1 {
+  font: 400 11.7vw/0.8 var(--display);
+  letter-spacing: -0.084em;
+  margin: 3vw 0 2.6vw -0.035em;
+}
+.spread h1 em {
+  font-size: 0.91em;
+  letter-spacing: -0.083em;
+}
+.spread p,
+.signal-copy p {
+  font-size: clamp(18px, 1.5vw, 29px);
+  letter-spacing: -0.025em;
+  line-height: 1.4;
+}
+.spread p {
+  max-width: 21em;
+}
+.concept .jump {
+  margin-top: 2.5vw;
+  width: fit-content;
+  font-weight: 600;
+  gap: 15px;
+}
+.edition .jump svg {
+  background: var(--accent-color);
+  color: white;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border-radius: 50%;
+  transition: rotate 0.35s;
+}
+.edition .jump:hover svg {
+  rotate: -45deg;
+}
+.print {
+  position: relative;
+  translate: var(--dx, 0px) var(--dy, 0px);
+  transition: translate 0.4s ease-out;
+}
+.print img {
+  position: relative;
+  animation: drift 7s ease-in-out infinite;
+  width: 100%;
+}
+.print i {
+  position: absolute;
+  background: var(--accent-color);
+  border-radius: 50%;
+  width: 82%;
+  aspect-ratio: 1;
+  top: 10%;
+  right: -6%;
+  translate: calc(-2 * var(--dx, 0px)) calc(-2 * var(--dy, 0px));
+  transition: translate 0.4s;
+}
+@keyframes drift {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-2%) rotate(1deg);
+  }
+}
+.stopped .print,
+.stopped .print i {
+  translate: none;
+}
+.stopped .print img {
+  animation-play-state: paused;
+}
+.colophon,
+.deck {
+  justify-content: space-between;
+}
+.colophon {
+  border-block: 1px solid;
+  padding: 12px 0;
+}
+.concept button {
+  border: 1px solid var(--rule);
+  border-radius: 30px;
+  padding: 11px;
+}
+.signal .stage {
+  height: 100svh;
+  min-height: 620px;
+  background: radial-gradient(ellipse at 50% 85%, #003b7844, transparent 62%);
+}
+.signal canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  mask-image: linear-gradient(black 80%, transparent);
+}
+.signal .wordmark svg {
+  color: var(--accent-color);
+  width: 32px;
+  height: 32px;
+}
+.signal nav a:last-child {
+  border: 1px solid #ffffff50;
+  border-radius: 50px;
+  padding: 10px 20px;
+}
+.signal-copy {
+  position: absolute;
+  top: 43%;
+  transform: translateY(-50%);
+  text-align: center;
+  inset-inline: 0;
+  animation: appear 0.9s ease-out;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    filter: blur(14px);
+  }
+}
+.signal-copy .caption {
+  color: var(--accent-color);
+  letter-spacing: 0.16em;
+}
+.signal-copy h1 {
+  font-size: 10.8vw;
+  letter-spacing: -0.085em;
+  line-height: 1;
+  margin: 1.4vw 0 1.8vw;
+  font-weight: 550;
+}
+.signal-copy p {
+  color: #bccbdf;
+}
+.signal .jump {
+  margin-inline: auto;
+  border-radius: 40px;
+  background: #fff;
+  color: #030711;
+  padding: 14px 24px;
+  transition: box-shadow 0.3s;
+}
+.signal .jump:hover {
+  box-shadow: 0 0 38px #56cfff99;
+}
+.deck {
+  position: absolute;
+  inset: auto 5.4% 4%;
+}
+.deck button {
+  background: #040a14ad;
+}
+.deck .caption {
+  padding-inline: 18px;
+  color: var(--accent-color);
+}
+.deck span {
+  margin-left: 14px;
+  color: white;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.index {
+  width: 89.2%;
+  margin: auto;
+}
+.index h2 {
+  font: 400 clamp(54px, 6.7vw, 134px) / 1 var(--display);
+  letter-spacing: -0.065em;
+  padding: 9vw 0 3.5vw;
+}
+.index sup {
+  color: var(--accent-color);
+  vertical-align: top;
+  top: 1em;
+}
+.concept summary,
+.concept .essay {
+  border-top: 1px solid var(--rule);
+  padding: 28px 0;
+  transition: color 0.2s;
+  gap: 3vw;
+  font-weight: 400;
+}
+.concept h3 {
+  font: 400 clamp(25px, 2.7vw, 52px) / 1.1 var(--display);
+  letter-spacing: -0.04em;
+  max-width: 75%;
+  margin-right: auto;
+}
+.concept summary svg,
+.concept .essay svg {
+  margin: 0;
+  flex: none;
+}
+.concept summary span + * + span {
+  text-align: right;
+}
+.entry {
+  max-width: 750px;
+  font-size: 18px;
+  line-height: 1.6;
+  padding: 0 0 36px 5vw;
+}
+.entry p,
+.entry ul {
+  margin-bottom: 16px;
+}
+.entry ul {
+  list-style: disc inside;
+}
+.entry p:last-child {
+  font: 14px var(--font-geist-mono);
+}
+.signal .index details {
+  border: 1px solid var(--rule);
+  margin: 12px 0;
+  padding: 0 2vw;
+  border-radius: 18px;
+  background: #0a111f;
+}
+.signal summary {
+  border: none;
+}
+.signal .index h3 {
+  font-size: clamp(21px, 2vw, 38px);
+}
+#reach a {
+  display: inline-block;
+  margin: 0 3vw 22px 0;
+  font-size: clamp(17px, 1.6vw, 32px);
+}
+.versions {
+  border-top: 1px solid var(--rule);
+  padding: 32px 0;
+  gap: 30px;
+  margin-top: 6vw;
+}
+@media (max-width: 700px) {
+  .concept nav {
+    height: 72px;
+    font-size: 13px;
+    gap: 4vw;
+  }
+  .concept nav .wordmark {
+    font-size: 24px;
+  }
+  .wordmark b {
+    font-size: 28px;
+  }
+  .signal nav .wordmark {
+    font-size: 0;
+    gap: 0;
+  }
+  .signal nav a:last-child {
+    padding: 6px 10px;
+  }
+  .spread {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    padding: 36px 0 15px;
+  }
+  .spread h1 {
+    font-size: 21vw;
+    margin: 24px 0;
+  }
+  .spread p {
+    font-size: 16px;
+  }
+  .concept .jump {
+    margin-top: 20px;
+    font-size: 14px;
+  }
+  .edition .jump svg {
+    width: 36px;
+    height: 36px;
+    padding: 7px;
+  }
+  .print {
+    width: 72%;
+    align-self: center;
+    margin: 16px 0;
+  }
+  .caption {
+    font-size: 10px;
+    letter-spacing: 0.025em;
+  }
+  .signal-copy {
+    top: 41%;
+  }
+  .signal-copy h1 {
+    font-size: 20vw;
+    line-height: 0.92;
+    margin: 24px 0;
+  }
+  .signal-copy p {
+    max-width: 80%;
+    margin: auto;
+    font-size: 16px;
+  }
+  .signal-copy .caption {
+    letter-spacing: 0.04em;
+  }
+  .deck .caption {
+    padding-inline: 10px;
+  }
+  .deck span {
+    margin-left: 2px;
+  }
+  .index h2 {
+    padding: 64px 0 30px;
+  }
+  .concept summary span:last-of-type {
+    display: none;
+  }
+  .entry {
+    font-size: 16px;
+  }
+  .signal .index details {
+    padding-inline: 12px;
+  }
+}

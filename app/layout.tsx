@@ -1,41 +1,26 @@
 // app/layout.tsx
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import "@fontsource/jersey-10/latin-400.css";
+import "@fontsource-variable/space-grotesk/index.css";
+import "@fontsource/ibm-plex-mono/latin-500.css";
 import "./globals.css";
 
 import Navbar from "@/components/nonui/Navbar";
 import Footer from "@/components/nonui/Footer";
 import { AnalyticsProvider } from "@/components/nonui/AnalyticsProvider";
 
-// Load fonts (unchanged)
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-// Updated metadata for SEO and social sharing (customize with your details)
 export const metadata: Metadata = {
-  title: "Josh's Developer Portfolio",
+  metadataBase: new URL("https://josh-si.netlify.app"),
+  title: "Josh Singarayer | AI Builder & Enabler",
   description:
-    "Showcasing projects built with TypeScript, Next.js, Tailwind, and more. Available for hire.",
+    "I help teams actually use AI: tools shipped for sales, data operations, support and compliance, built with Claude, Claude Code and the latest models.",
   openGraph: {
-    title: "Joshua Singarayer's Portfolio",
+    title: "Joshua Singarayer | AI Builder & Enabler",
     description:
-      "Interactive web apps and projects by a passionate front-end developer.",
-    url: "https://joshthejourneyman.netlify.app/", // Replace with your deployed URL (e.g., Netlify)
+      "Tools that teams use every week, built with Claude, Claude Code and the latest models, and measured against a baseline.",
+    url: "https://josh-si.netlify.app/",
     siteName: "Joshua Singarayer's Portfolio",
-    images: [
-      {
-        url: "/og-image.jpg", // Add an open graph image in /public for social previews
-        width: 1200,
-        height: 630,
-      },
-    ],
+    images: [{ url: "/edition.png" }],
     locale: "en_US",
     type: "website",
   },
@@ -51,9 +36,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
-      >
+      <body id="top">
         <AnalyticsProvider>
           <Navbar />
           <main>{children}</main>

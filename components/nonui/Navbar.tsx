@@ -1,89 +1,66 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTrigger,
-  SheetClose,
-} from "@/components/ui/sheet";
-import { Separator } from "@/components/ui/separator";
-import Image from "next/image";
 import Link from "next/link";
-import { Menu, X } from "lucide-react"; // Add X for close icon
-import { motion } from "framer-motion"; // For animations
+import { usePathname } from "next/navigation";
+import { useState } from "react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 
 export default function Navbar() {
+  const path = usePathname();
+  const home = path === "/journeyman";
+  const [open, setOpen] = useState(false);
+  if (path === "/anju" || path === "/about" || path.startsWith("/posts/"))
+    return (
+      <header className="paperbar">
+        <Link href="/">✳ Josh Singarayer</Link>
+        <Link href="/#work">Work</Link>
+        <Link href="/#writing">Writing</Link>
+        <Link href="/#reach">Contact ↗</Link>
+      </header>
+    );
   return (
-    <header className="sticky top-0 z-50 bg-background border-b border-border shadow-sm">
-      <nav className="container mx-auto px-4 py-4 flex items-center justify-between">
-        <Link href="/">
-          <Image
-            src="/jslogo.png" // Use your logo here
-            alt="Josh's Logo"
-            width={40}
-            height={40}
-            className="rounded-full"
-          />
-        </Link>
-        <div className="flex-grow flex justify-center">
-          <div className="hidden md:flex gap-6">
-            <Link
-              href="/"
-              className="text-blue-700 hover:text-blue-900 font-medium transition-colors"
-            >
-              Home
-            </Link>
-            <Link
-              href="/about"
-              className="text-blue-700 hover:text-blue-900 font-medium transition-colors"
-            >
-              About
-            </Link>
-          </div>
-        </div>
-        <Sheet>
-          <SheetTrigger asChild>
-            <Button variant="ghost" size="icon" className="md:hidden">
-              <Menu className="h-5 w-5 text-blue-700" />
-            </Button>
-          </SheetTrigger>
-          <SheetContent
-            side="right"
-            className="w-[250px] bg-background/95 backdrop-blur-md border-l border-border [&>button]:hidden" // Hide default close button
+    <header
+      className={home ? "mast overlay" : "mast"}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") setOpen(false);
+      }}
+    >
+      <div className="wrap bar">
+        <Link className="brand" href="/" onClick={() => setOpen(false)}>
+          <svg
+            viewBox="0 0 20 20"
+            width="38"
+            aria-hidden="true"
+            shapeRendering="crispEdges"
           >
-            <SheetHeader className="flex flex-row items-center justify-between mb-4">
-              <span className="text-lg font-semibold text-blue-700">Menu</span>
-              <SheetClose asChild>
-                <Button variant="ghost" size="icon">
-                  <X className="h-5 w-5 text-blue-700" />
-                </Button>
-              </SheetClose>
-            </SheetHeader>
-            <Separator className="mb-4" />
-            <motion.div
-              className="flex flex-col gap-4"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3 }}
-            >
-              <Link
-                href="/"
-                className="text-blue-700 hover:text-blue-900 font-medium transition-colors text-lg py-2 px-4 rounded-md hover:bg-blue-50 dark:hover:bg-blue-900/20"
-              >
-                Home
-              </Link>
-              <Link
-                href="/about"
-                className="text-blue-700 hover:text-blue-900 font-medium transition-colors text-lg py-2 px-4 rounded-md hover:bg-blue-50 dark:hover:bg-blue-900/20"
-              >
-                About
-              </Link>
-            </motion.div>
-          </SheetContent>
-        </Sheet>
-      </nav>
+            <path
+              fill="currentColor"
+              d="M0 17v-3h2v-3h2V8h2V5h2V2h2v3h2v3h2V6h2v3h2v3h2v5z"
+            />
+            <path
+              fill="#ffedbe"
+              d="M5 11V9h2V6h1V4h2v3h1v2h2v2h-3V9H8v2zM14 12v-2h2v2z"
+            />
+          </svg>
+          Josh the Journeyman
+        </Link>
+        <button
+          className="menu"
+          aria-label="Navigation"
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+        >
+          {open ? <X /> : <Menu />}
+        </button>
+        <nav className={open ? "expanded" : ""} onClick={() => setOpen(false)}>
+          <Link href={home ? "/journeyman#work" : "/#work"}>Work</Link>
+          <Link href={home ? "/journeyman#writing" : "/#writing"}>Writing</Link>
+          <Link href="/about">About</Link>
+          <Link href="#contact" className="contact-link">
+            Get in touch <ArrowUpRight size={18} />
+          </Link>
+        </nav>
+      </div>
     </header>
   );
 }
