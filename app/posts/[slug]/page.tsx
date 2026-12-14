@@ -4,7 +4,7 @@ import { notFound } from "next/navigation"; // Add this import
 import { experimentFor } from "@/lib/experiments";
 import "./writing.css";
 
-import { articles } from "@/lib/articles";
+import { articles, localArticle } from "@/lib/articles";
 import { PortableTextBlock } from "@portabletext/types";
 import PostContent from "@/components/nonui/PostContent";
 
@@ -31,8 +31,10 @@ export interface Post {
 
 // Ensure the return type of getPost is explicitly a Promise that resolves to Post or null
 async function getPost(slug: string): Promise<Post | null> {
-  if (!client) {
-    const article = (await articles()).find((item) => item.slug === slug);
+  const local = await localArticle(slug);
+  if (local || !client) {
+    const article =
+      local ?? (await articles()).find((item) => item.slug === slug);
     return article
       ? { ...article, slug: { current: slug, _type: "slug" }, description: [] }
       : null;

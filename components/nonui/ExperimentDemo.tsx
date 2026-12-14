@@ -82,12 +82,56 @@ const steps = [
     "The assistant must cite the passages it uses. If nothing relevant comes back, it should say so.",
   ],
 ];
-function RetrievalDemo() {
+const guides = {
+  retrieval: {
+    label: "Walkthrough · Retrieval",
+    heading: "From question to source",
+    steps,
+  },
+  onboarding: {
+    label: "Try a starting prompt",
+    heading: "What’s on your desk today?",
+    steps: [
+      [
+        "Invoice",
+        "Sketch an invoice using sample data. Show me what my client sees, from the amount due to the payment link and receipt. Ask me what needs to change before we connect anything.",
+      ],
+      [
+        "Website",
+        "Help me add a project to my portfolio. Keep the rest of the page intact. Show me the result on a phone and a laptop before publishing.",
+      ],
+      [
+        "Social",
+        "Organize these ideas into a weekly plan. Point out which posts still need artwork or a caption. Leave everything in draft for me to review.",
+      ],
+    ],
+  },
+  tooling: {
+    label: "Example · One change, three roles",
+    heading: "Who does what?",
+    steps: [
+      [
+        "Plan",
+        "I set the goal and the test. Every résumé link should open a new email to the right address with the subject already filled in.",
+      ],
+      [
+        "Build",
+        "One agent finds the links, moves the contact details into a shared file and updates each page to use it.",
+      ],
+      [
+        "Review",
+        "A second agent checks the rendered links on desktop and mobile. I review the changes and decide whether to merge.",
+      ],
+    ],
+  },
+};
+function Walkthrough({ kind }: { kind: keyof typeof guides }) {
+  const { label, heading, steps } = guides[kind];
   const [step, setStep] = useState(0);
   return (
     <>
-      <div className="demoLabel">Walkthrough · Retrieval</div>
-      <h3>From question to source</h3>
+      <div className="demoLabel">{label}</div>
+      <h3>{heading}</h3>
       <div className="flow">
         {steps.map(([name], i) => (
           <button
@@ -111,7 +155,7 @@ export function ExperimentDemo({ kind }: { kind: Experiment["kind"] }) {
       ) : kind === "chess" ? (
         <ChessDemo />
       ) : (
-        <RetrievalDemo />
+        <Walkthrough kind={kind} />
       )}
     </div>
   );

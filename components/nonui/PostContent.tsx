@@ -20,13 +20,23 @@ export default function PostContent({
     /(?:youtu\.be\/|embed\/|[?&]v=)([\w-]{11})/,
   )?.[1];
   const blocks = post.description ?? [];
-  const sections: { title: string; blocks: Post["description"] }[] = [
-    { title: "", blocks: [] },
-  ];
+  const sections: {
+    title: string;
+    markdown?: string;
+    blocks: Post["description"];
+  }[] = [{ title: "", blocks: [] }];
   for (const block of blocks) {
     if (block.style === "h2")
       sections.push({ title: toPlainText(block), blocks: [] });
     else sections[sections.length - 1].blocks.push(block);
+  }
+  if (post.markdown) {
+    const [opening, ...parts] = post.markdown.split(/^## /m);
+    sections[0].markdown = opening;
+    for (const part of parts) {
+      const [heading, ...body] = part.split("\n");
+      sections.push({ title: heading, markdown: body.join("\n"), blocks: [] });
+    }
   }
   const words = (post.markdown ?? toPlainText(blocks))
     .trim()
@@ -73,11 +83,14 @@ export default function PostContent({
           ) : null}
         </aside>
         <div className="proseBody">
-          {post.markdown && <Markdown>{post.markdown}</Markdown>}
-          {sections.map(({ title: heading, blocks }, i) => (
+          {sections.map(({ title: heading, blocks, markdown }, i) => (
             <div key={i}>
               {heading && <h2 id={"part-" + i}>{heading}</h2>}
-              <PortableText value={blocks} />
+              {markdown ? (
+                <Markdown>{markdown}</Markdown>
+              ) : (
+                <PortableText value={blocks} />
+              )}
               {experiment && i === Math.min(1, sections.length - 1) && (
                 <div id="example">
                   <ExperimentDemo kind={experiment.kind} />

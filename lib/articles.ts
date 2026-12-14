@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { cache } from "react";
+import { experiments } from "./experiments";
 import { client } from "./sanity";
 
 export interface Article {
@@ -10,8 +11,22 @@ export interface Article {
   markdown?: string;
 }
 
-// The checked-in articles keep local development usable without CMS credentials.
-export const articles = cache(async (): Promise<Article[]> => {
+// Keep new essays in source control alongside their interactive examples.
+const essays = ["claude-for-a-creative-business", "t3-code"] as const;
+export const localArticle = cache(
+  async (slug: string): Promise<Article | undefined> => {
+    const key = essays.find((name) => name === slug);
+    if (!key) return;
+    const entry = experiments[key];
+    const markdown = await readFile(
+      path.join(process.cwd(), "writing", key + ".md"),
+      "utf8",
+    );
+    return { slug: key, title: entry.title, summary: entry.intro, markdown };
+  },
+);
+
+async function archive(): Promise<Article[]> {
   if (client) {
     return client.fetch(
       '*[_type == "post" && defined(slug.current)] | order(featured desc) {title, "slug": slug.current, summary}',
@@ -36,4 +51,16 @@ export const articles = cache(async (): Promise<Article[]> => {
       return { title, slug, summary, markdown };
     }),
   );
+}
+
+export const articles = cache(async (): Promise<Article[]> => {
+  const posts = await archive();
+  return [
+    ...essays.map((slug) => ({
+      slug,
+      title: experiments[slug].title,
+      summary: experiments[slug].intro,
+    })),
+    ...posts.filter((post) => !essays.some((name) => name === post.slug)),
+  ];
 });

@@ -2,6 +2,26 @@
 // repos (chesstutor, myislamrag + myislamragv2, math-tutor + math-tutor-2).
 // These are deliberately separate from CMS publication dates.
 export const experiments = {
+  "claude-for-a-creative-business": {
+    kind: "onboarding",
+    dates: "Jul–Nov 2026",
+    title: "Helping a Creative Business Owner Get Started with Claude",
+    intro:
+      "My friend Saphera wanted to run her business and share her work. We started with tasks she knew by heart, from sending an invoice to updating her portfolio.",
+    color: "#b4205b",
+    position: "left",
+    art: "/fieldnotes.png",
+  },
+  "t3-code": {
+    kind: "tooling",
+    dates: "Dec 2026",
+    title: "Getting More Out of My AI Subscriptions with T3 Code",
+    intro:
+      "How I’m using one workspace to experiment with Claude Code and Codex, compare designs and put a second agent to work on review.",
+    color: "#6936aa",
+    position: "right",
+    art: "/fieldnotes.png",
+  },
   "ai-chess-tutor": {
     kind: "chess",
     dates: "Apr–May 2025",
