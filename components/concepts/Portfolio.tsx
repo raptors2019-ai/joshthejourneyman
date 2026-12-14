@@ -1,3 +1,4 @@
+import { email, emailLink } from "@/lib/contact";
 import Link from "next/link";
 import { ArrowUpRight, Plus } from "lucide-react";
 import { articles } from "@/lib/articles";
@@ -61,9 +62,7 @@ export default async function Portfolio({
         ))}
         <div id="reach">
           <h2>Get in touch</h2>
-          <a href="mailto:joshuasingarayer@gmail.com">
-            joshuasingarayer@gmail.com ↗
-          </a>
+          <a href={emailLink}>{email} ↗</a>
           <a href="https://github.com/raptors2019-ai">GitHub ↗</a>
           <a href="https://www.linkedin.com/in/joshuasingarayer/">
             LinkedIn ↗

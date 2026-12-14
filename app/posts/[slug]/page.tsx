@@ -1,14 +1,14 @@
 // app/posts/[slug]/page.tsx
 import { client, urlFor } from "@/lib/sanity";
 import { notFound } from "next/navigation"; // Add this import
-import Link from "next/link";
+import { experimentFor } from "@/lib/experiments";
+import "./writing.css";
 
-import Markdown from "react-markdown";
-import { articles } from "@/lib/articles";
+import { articles, localArticle } from "@/lib/articles";
 import { PortableTextBlock } from "@portabletext/types";
 import PostContent from "@/components/nonui/PostContent";
 
-interface Post {
+export interface Post {
   title: string;
   slug: { current: string; _type: "slug" };
   summary?: string;
@@ -31,8 +31,10 @@ interface Post {
 
 // Ensure the return type of getPost is explicitly a Promise that resolves to Post or null
 async function getPost(slug: string): Promise<Post | null> {
-  if (!client) {
-    const article = (await articles()).find((item) => item.slug === slug);
+  const local = await localArticle(slug);
+  if (local || !client) {
+    const article =
+      local ?? (await articles()).find((item) => item.slug === slug);
     return article
       ? { ...article, slug: { current: slug, _type: "slug" }, description: [] }
       : null;
@@ -65,12 +67,14 @@ export async function generateMetadata({
   const params = await paramsPromise;
   const post = await getPost(params.slug);
   if (!post) return { title: "Post Not Found" };
+  const experiment = experimentFor(post.slug.current);
   return {
-    title: `${post.title} | Josh's Portfolio`,
-    description: post.summary || "A project by Josh Singarayer",
+    title: `${experiment?.title ?? post.title} | Josh's Portfolio`,
+    description:
+      experiment?.intro ?? post.summary ?? "A project by Josh Singarayer",
     openGraph: {
-      title: post.title,
-      description: post.summary,
+      title: experiment?.title ?? post.title,
+      description: experiment?.intro ?? post.summary,
       images: post.thumbnail ? [{ url: urlFor(post.thumbnail).url() }] : [],
     },
   };
@@ -88,19 +92,10 @@ export default async function PostPage({
     notFound(); // Use this to trigger 404 instead of custom message
   }
 
-  return (
-    <article className="reading">
-      <Link className="eyebrow" href="/#writing">
-        ← All writing
-      </Link>
-      <h1>{post.title}</h1>
-      {post.markdown ? (
-        <Markdown>{post.markdown}</Markdown>
-      ) : (
-        <PostContent post={post} />
-      )}
-    </article>
-  );
+  const posts = await articles();
+  const index = posts.findIndex((item) => item.slug === post.slug.current);
+  const next = posts.length > 1 ? posts[(index + 1) % posts.length] : undefined;
+  return <PostContent post={post} next={next} />;
 }
 
 export const revalidate = 300;

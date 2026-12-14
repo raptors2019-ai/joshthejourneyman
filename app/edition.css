@@ -127,9 +127,24 @@
 .chooser button span {
   font: 12px var(--font-geist-mono);
 }
-.chooser button[aria-pressed="true"],
-.chooser button:hover {
-  box-shadow: inset 0 -4px var(--accent-color);
+.chooser button {
+  position: relative;
+}
+.chooser button::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--accent-color);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.26s ease-out;
+}
+.chooser button:hover::after {
+  transform: scaleX(0.3);
+}
+.chooser button[aria-pressed="true"]::after {
+  transform: scaleX(1);
 }
 .feature {
   display: grid;
@@ -137,7 +152,7 @@
   align-items: center;
   gap: 5vw;
   margin-top: 3.5vw;
-  animation: ink 0.45s ease-out;
+  animation: ink 0.32s cubic-bezier(0.2, 0.7, 0.25, 1);
 }
 .feature h3 {
   font: 400 clamp(37px, 4vw, 80px) / 0.98 var(--display);
@@ -169,6 +184,7 @@
   box-shadow: 0 12px 30px #27211a26;
 }
 .timeline {
+  container-type: inline-size;
   position: relative;
   background: #20201f;
   color: white;
@@ -207,15 +223,15 @@
   height: 64%;
   width: 2px;
   background: white;
-  animation: scrub 4s ease-in-out both;
+  animation: scrub 3.2s ease-in-out both;
 }
 @keyframes scrub {
   to {
-    left: 88%;
+    transform: translateX(48cqw);
   }
 }
 .publication .essay {
-  justify-content: space-between;
+  justify-content: flex-start;
   padding: 3vw 0;
 }
 .publication .essay h3 {
@@ -249,10 +265,11 @@
   }
 }
 @supports (animation-timeline: view()) {
-  .publication:not(:has(.stopped)) :is(.stat, .lesson p, .folio h2) {
+  .publication:not(:has(.stopped))
+    :is(.stat, .lesson p, .folio h2, .essay, .tally) {
     animation: ink linear both;
     animation-timeline: view();
-    animation-range: entry 0% entry 90%;
+    animation-range: entry 0% entry 65%;
   }
 }
 @media (max-width: 760px) {
@@ -337,4 +354,164 @@
   margin-top: 28px;
   font-weight: 600;
   border-bottom: 1px solid;
+}
+
+/* Keep copy immediately readable while the cover settles into place. */
+@keyframes settle {
+  from {
+    opacity: 0.45;
+    transform: translateY(12px);
+  }
+}
+@keyframes open-disc {
+  from {
+    transform: scale(0.84);
+    opacity: 0.4;
+  }
+}
+.publication .spread h1 {
+  animation: settle 0.52s ease-out;
+}
+.publication .spread :is(p, .launch) {
+  animation: settle 0.5s 0.08s ease-out backwards;
+}
+.publication .print i {
+  animation: open-disc 0.8s cubic-bezier(0.18, 0.75, 0.27, 1);
+}
+.publication .stopped .print i,
+.publication:has(.stopped) :is(.feature, .spread h1, .spread p, .launch) {
+  animation: none;
+}
+.publication .feature .proof {
+  overflow: hidden;
+}
+.publication .proof img {
+  animation: settle 0.42s ease-out;
+}
+.publication .feature .track i {
+  transform-origin: left;
+  animation: fill-track 0.48s ease-out backwards;
+}
+.publication .track:nth-child(3) i {
+  animation-delay: 0.1s;
+}
+.publication .track:nth-child(4) i {
+  animation-delay: 0.2s;
+}
+@keyframes fill-track {
+  from {
+    transform: scaleX(0);
+  }
+}
+.publication:has(.stopped) :is(.proof img, .track i),
+.publication:has(.stopped) .timeline::after {
+  animation: none;
+}
+.publication .essay svg,
+.publication .readRecap svg,
+.publication .feature a svg,
+.publication .colophon svg {
+  transition: transform 0.25s ease-out;
+}
+.publication
+  :is(.essay, .readRecap, .feature a):is(:hover, :focus-visible)
+  svg {
+  transform: translate(4px, -4px);
+}
+.publication .colophon a:hover svg {
+  transform: translateY(-4px);
+}
+.publication .wordmark:hover .asterisk {
+  transform: rotate(90deg);
+}
+.publication
+  :is(
+    .stage nav a:not(.wordmark),
+    .launch a:not(.jump),
+    .contactActions a,
+    .colophon a
+  ) {
+  position: relative;
+}
+.publication
+  :is(
+    .stage nav a:not(.wordmark),
+    .launch a:not(.jump),
+    .contactActions a,
+    .colophon a
+  )::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -3px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.24s ease-out;
+}
+.publication
+  :is(.stage nav a, .launch a, .contactActions a, .colophon a):is(
+    :hover,
+    :focus-visible
+  )::after {
+  transform: scaleX(1);
+}
+.publication a:not(.jump):hover {
+  color: #b83415;
+}
+.publication .year a:hover {
+  color: var(--paper);
+}
+@media (max-height: 690px) {
+  .yearTitle {
+    position: static;
+  }
+}
+@media (max-width: 380px) {
+  .publication nav {
+    gap: 2.3vw;
+    font-size: 12px;
+  }
+  .publication nav .wordmark {
+    gap: 3px;
+  }
+  .publication nav a:last-child svg {
+    display: none;
+  }
+  .publication .launch {
+    gap: 1em;
+  }
+  .publication .chooser {
+    gap: 10px;
+  }
+  .publication .chooser button {
+    font-size: 13px;
+  }
+}
+.publication .essay svg {
+  margin-left: auto;
+}
+.publication .essay .caption {
+  margin-bottom: 12px;
+}
+.publication .essay .experimentArt {
+  width: clamp(120px, 14vw, 208px);
+  flex: none;
+}
+@media (max-width: 650px) {
+  .publication .essay {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 16px;
+  }
+  .publication .essay .experimentArt {
+    width: 100px;
+  }
+  .publication .essay > div {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  .publication .essay svg {
+    grid-area: 1/2;
+  }
 }

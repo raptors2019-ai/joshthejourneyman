@@ -1,0 +1,332 @@
+.journal {
+  width: 89.2%;
+  max-width: 1460px;
+  margin: 0 auto;
+  padding: 36px 0 90px;
+  --serif: "Times New Roman", Times, serif;
+}
+.journalMeta,
+.demoLabel {
+  display: block;
+  font: 500 clamp(11px, 0.95vw, 15px) / 1.55 var(--font-geist-mono);
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+  color: var(--tone);
+}
+.journal header {
+  display: grid;
+  grid-template-columns: 56% 38%;
+  gap: 6%;
+  align-items: center;
+  border-bottom: 1px solid #1b1b1855;
+  padding: 3vw 0 5vw;
+}
+.journal h1,
+.journal h2,
+.journal .nextEssay {
+  font: 400 clamp(52px, 7.2vw, 120px) / 0.94 var(--serif);
+  letter-spacing: -0.065em;
+  text-wrap: balance;
+  margin: 22px 0;
+}
+.journal header p {
+  font-size: clamp(18px, 1.55vw, 25px);
+  line-height: 1.45;
+  max-width: 36em;
+  letter-spacing: -0.025em;
+}
+.journalBody {
+  display: grid;
+  grid-template-columns: 24% minmax(0, 760px);
+  gap: 7%;
+  padding-top: 5vw;
+  align-items: start;
+}
+.journalBody aside {
+  display: grid;
+  gap: 15px;
+  position: sticky;
+  top: 36px;
+  max-height: calc(100svh - 72px);
+  overflow: auto;
+  padding: 0 12px 10px 0;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.journalBody aside a:hover,
+.journal details summary:hover {
+  color: var(--tone);
+}
+.journal details summary {
+  border-color: #1b1b1844;
+  padding: 16px 0;
+  justify-content: space-between;
+}
+.journal details summary::after {
+  content: "+";
+  color: var(--tone);
+}
+.journal details[open] summary::after {
+  content: "−";
+}
+.journal :is(h2, figure, #example) {
+  scroll-margin-top: 36px;
+}
+.proseBody {
+  font: 400 clamp(18px, 1.42vw, 21px) / 1.7 var(--font-geist-sans);
+  overflow-wrap: anywhere;
+}
+.journal h2,
+.journal .nextEssay {
+  font-size: clamp(36px, 3.7vw, 60px);
+  letter-spacing: -0.045em;
+  line-height: 1.06;
+}
+.journal h2 {
+  margin: 64px 0 24px;
+  border-top: 1px solid #1b1b1840;
+  padding-top: 36px;
+}
+.proseBody > div:first-child:empty + div h2,
+.proseBody > h2:first-child {
+  margin-top: 0;
+  border: 0;
+  padding: 0;
+}
+.journal h3,
+.journal h4 {
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+  margin: 36px 0 12px;
+  font-size: 1.25em;
+}
+.journal :is(p, ul, ol, blockquote) {
+  margin-bottom: 1em;
+}
+.journal :is(ul, ol) {
+  padding-left: 1.3em;
+  list-style: revert;
+}
+.journal li {
+  padding: 0.25em 0;
+}
+.journal li::marker,
+.proseBody a {
+  color: var(--tone);
+}
+.proseBody a:not(.nextEssay) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.proseBody pre {
+  white-space: pre-wrap;
+}
+.journal blockquote {
+  border-left: 3px solid var(--tone);
+  padding-left: 1em;
+  font: italic 1.35em/1.3 var(--serif);
+}
+.journal figure,
+.experimentDemo {
+  margin: 48px 0;
+}
+.journal iframe {
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: #191916;
+  margin-bottom: 12px;
+}
+.notesBox {
+  border-bottom: 1px solid #1b1b1844;
+  margin: 48px 0;
+}
+.journal .nextEssay {
+  display: block;
+  color: inherit;
+}
+.nextEssay span {
+  margin-bottom: 16px;
+}
+.journal .nextEssay:hover {
+  color: var(--tone);
+}
+.experimentDemo {
+  background: color-mix(in srgb, var(--tone) 8%, #f5f2e9);
+  border-top: 3px solid var(--tone);
+  padding: clamp(20px, 3vw, 42px);
+  font-size: 17px;
+}
+.experimentDemo h3 {
+  font: 400 clamp(30px, 3.2vw, 48px) / 1 var(--serif);
+  letter-spacing: -0.045em;
+  margin: 18px 0;
+}
+.experimentDemo p {
+  margin: 18px 0 0;
+}
+.experimentDemo label {
+  display: block;
+}
+.experimentDemo strong {
+  float: right;
+}
+.experimentDemo input {
+  display: block;
+  width: 100%;
+  accent-color: var(--tone);
+  margin: 10px 0;
+  height: 26px;
+  cursor: pointer;
+}
+.ten {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 5px;
+  margin: 28px 0;
+}
+.ten i {
+  min-width: 0;
+  line-height: 1;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  background: #fff9;
+  transition: background 0.2s;
+}
+.ten .answered,
+.experimentDemo button[aria-pressed="true"],
+.mate button {
+  background: var(--tone);
+  color: white;
+}
+.experimentDemo button {
+  padding: 10px 14px;
+  border: 1px solid var(--tone);
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 550;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.flow {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+.mate {
+  display: grid;
+  grid-template-columns: 45% 1fr;
+  align-items: center;
+  gap: 6%;
+}
+.mate button {
+  margin-top: 20px;
+}
+.board {
+  container-type: inline-size;
+  aspect-ratio: 1;
+  position: relative;
+  background: repeating-conic-gradient(#dca687 0 25%, #fff3d9 0 50%) 0 0/25% 25%;
+}
+.board span {
+  position: absolute;
+  width: 12.5%;
+  height: 12.5%;
+  display: grid;
+  place-content: center;
+  font:
+    12cqw/1 "Arial Unicode MS",
+    "DejaVu Sans",
+    serif;
+  right: 0;
+}
+.board span:nth-child(2) {
+  right: 25%;
+  top: 25%;
+}
+.board span:last-child {
+  right: 12.5%;
+  top: 25%;
+  background: #ff7643;
+  transition: transform 0.38s cubic-bezier(0.2, 0.7, 0.25, 1);
+}
+.board .solved {
+  transform: translateY(-100%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .journal header .experimentArt {
+    animation: reading-entry 0.55s ease-out;
+  }
+  @supports (animation-timeline: view()) {
+    .journal :is(h2, .experimentDemo) {
+      animation: reading-entry linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+@media (max-width: 850px) {
+  .journalBody {
+    display: block;
+  }
+  .journalBody aside {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    max-height: none;
+    padding: 0 0 32px;
+  }
+  .journalBody aside > a[href^="#part"],
+  .journalBody aside .journalMeta {
+    display: none;
+  }
+  .journalBody aside details {
+    flex-basis: 100%;
+  }
+  .journalBody aside summary {
+    padding: 8px 0;
+  }
+}
+@media (max-width: 700px) {
+  .journal header {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 22px;
+    padding: 28px 0;
+  }
+  .journal .experimentArt {
+    width: min(62vw, 280px);
+    align-self: center;
+  }
+  .journal h1 {
+    font-size: clamp(42px, 11.7vw, 72px);
+    margin: 14px 0;
+  }
+  .journal header p {
+    margin: 0;
+  }
+  .mate {
+    display: block;
+  }
+  .board {
+    width: 85%;
+    margin: 0 auto 24px;
+  }
+  .ten {
+    font-size: 14px;
+    gap: 2px;
+  }
+  .experimentDemo button {
+    font-size: 14px;
+    padding: 9px;
+  }
+  .journal h2 {
+    margin-top: 42px;
+  }
+}

@@ -1,3 +1,6 @@
+import { experimentFor } from "@/lib/experiments";
+import { ExperimentArt } from "@/components/nonui/ExperimentArt";
+import { emailLink, resumeLink } from "@/lib/contact";
 import Link from "next/link";
 import Stage from "@/components/concepts/Stage";
 import Showcase from "@/components/concepts/Showcase";
@@ -97,15 +100,28 @@ export default async function Home() {
         <h2>
           Writing<em>.</em>
         </h2>
-        {posts.map((post) => (
-          <a className="essay" href={"/posts/" + post.slug} key={post.slug}>
-            <div>
-              <h3>{post.title}</h3>
-              <p>{post.summary}</p>
-            </div>
-            <ArrowUpRight />
-          </a>
-        ))}
+        {posts.map((post) => {
+          const experiment = experimentFor(post.slug);
+          return (
+            <Link
+              className="essay"
+              href={"/posts/" + post.slug}
+              key={post.slug}
+            >
+              {experiment && <ExperimentArt experiment={experiment} />}
+              <div>
+                {experiment && (
+                  <div className="caption" style={{ color: experiment.color }}>
+                    Project · {experiment.dates}
+                  </div>
+                )}
+                <h3>{experiment?.title ?? post.title}</h3>
+                <p>{experiment?.intro ?? post.summary}</p>
+              </div>
+              <ArrowUpRight />
+            </Link>
+          );
+        })}
       </section>
       <section id="reach" className="folio">
         <div className="caption">04 &nbsp; / &nbsp; About &amp; contact</div>
@@ -118,14 +134,12 @@ export default async function Home() {
           forward deployed roles where I can work directly with users.
         </p>
         <div className="contactActions">
-          <a href="mailto:joshuasingarayer@gmail.com">Email Josh ↗</a>
+          <a href={emailLink}>Email Josh ↗</a>
           <a href="https://www.linkedin.com/in/joshuasingarayer/">
             LinkedIn ↗
           </a>
           <a href="https://github.com/raptors2019-ai">GitHub ↗</a>
-          <a href="mailto:joshuasingarayer@gmail.com?subject=R%C3%A9sum%C3%A9%20request">
-            Request résumé ↗
-          </a>
+          <a href={resumeLink}>Request résumé ↗</a>
         </div>
         <div className="colophon caption">
           <span>© 2026 Josh Singarayer</span>

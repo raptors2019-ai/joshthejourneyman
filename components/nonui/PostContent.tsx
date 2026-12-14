@@ -1,230 +1,154 @@
-"use client";
+import { PortableText, toPlainText } from "@portabletext/react";
+import Link from "next/link";
+import Markdown from "react-markdown";
+import type { Post } from "@/app/posts/[slug]/page";
+import type { Article } from "@/lib/articles";
+import { experimentFor } from "@/lib/experiments";
+import { ExperimentArt } from "./ExperimentArt";
+import { ExperimentDemo } from "./ExperimentDemo";
 
-import { PortableText } from "@portabletext/react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-
-import { motion } from "framer-motion";
-
-import {
-  PortableTextBlock,
-  PortableTextMarkDefinition,
-} from "@portabletext/types";
-
-interface Post {
-  title: string;
-  slug: { current: string; _type: "slug" };
-  summary?: string;
-  description: PortableTextBlock[];
-  videoUrl?: string;
-  techStack?: string[];
-  problem?: string;
-  hypothesis?: string;
-  learnings?: string[];
-  thumbnail?: {
-    asset: {
-      _ref: string;
-    };
-    alt?: string;
-    crop?: { top: number; bottom: number; left: number; right: number };
-    hotspot?: { x: number; y: number; height: number; width: number };
-  };
-}
-
-// Define custom Portable Text components with improved spacing
-const portableTextComponents = {
-  block: {
-    h1: ({ children }: { children?: React.ReactNode }) => (
-      <h1 className="text-4xl font-extrabold mb-8 mt-8 text-blue-700">
-        {children}
-      </h1>
-    ),
-    h2: ({ children }: { children?: React.ReactNode }) => (
-      <h2 className="text-3xl font-bold mb-6 mt-7 text-blue-700">{children}</h2>
-    ),
-    h3: ({ children }: { children?: React.ReactNode }) => (
-      <h3 className="text-2xl font-semibold mb-5 mt-6 text-blue-700">
-        {children}
-      </h3>
-    ),
-    h4: ({ children }: { children?: React.ReactNode }) => (
-      <h4 className="text-xl font-medium mb-4 mt-5 text-blue-700">
-        {children}
-      </h4>
-    ),
-    normal: ({ children }: { children?: React.ReactNode }) => (
-      <p className="mb-4 leading-relaxed text-gray-600">{children}</p>
-    ),
-    blockquote: ({ children }: { children?: React.ReactNode }) => (
-      <blockquote className="border-l-4 border-blue-300 pl-4 py-2 italic my-6 text-gray-600">
-        {children}
-      </blockquote>
-    ),
-  },
-  list: {
-    bullet: ({ children }: { children?: React.ReactNode }) => (
-      <ul className="list-disc pl-5 mb-6 mt-4 space-y-1 text-gray-600">
-        {children}
-      </ul>
-    ),
-    number: ({ children }: { children?: React.ReactNode }) => (
-      <ol className="list-decimal pl-5 mb-6 mt-4 space-y-1 text-gray-600">
-        {children}
-      </ol>
-    ),
-  },
-  listItem: {
-    bullet: ({ children }: { children?: React.ReactNode }) => (
-      <li className="mb-1">{children}</li>
-    ),
-    number: ({ children }: { children?: React.ReactNode }) => (
-      <li className="mb-1">{children}</li>
-    ),
-  },
-  marks: {
-    strong: ({ children }: { children?: React.ReactNode }) => (
-      <strong className="font-bold text-blue-700">{children}</strong>
-    ),
-    em: ({ children }: { children?: React.ReactNode }) => (
-      <em className="italic text-gray-600">{children}</em>
-    ),
-    link: ({
-      value,
-      children,
-    }: {
-      value?: PortableTextMarkDefinition & { href: string };
-      children?: React.ReactNode;
-    }) => {
-      const target = (value?.href || "").startsWith("http")
-        ? "_blank"
-        : undefined;
-      return (
-        <a
-          href={value?.href}
-          target={target}
-          rel={target === "_blank" ? "noindex nofollow" : undefined}
-          className="text-blue-700 hover:underline"
-        >
-          {children}
-        </a>
-      );
-    },
-    code: ({ children }: { children?: React.ReactNode }) => (
-      <code className="bg-blue-50 p-1 rounded font-mono text-sm text-blue-700">
-        {children}
-      </code>
-    ),
-  },
-};
-
-// Helper function to extract YouTube video ID for clean embed URLs
-const getYouTubeVideoId = (url: string): string | null => {
-  const regExp =
-    /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
-  const match = url.match(regExp);
-  return match && match[2].length === 11 ? match[2] : null;
-};
-
-export default function PostContent({ post }: { post: Post }) {
-  const youtubeVideoId = post.videoUrl
-    ? getYouTubeVideoId(post.videoUrl)
-    : null;
-
+export default function PostContent({
+  post,
+  next,
+}: {
+  post: Post;
+  next?: Article;
+}) {
+  const experiment = experimentFor(post.slug.current);
+  const title = experiment?.title ?? post.title;
+  const video = post.videoUrl?.match(
+    /(?:youtu\.be\/|embed\/|[?&]v=)([\w-]{11})/,
+  )?.[1];
+  const blocks = post.description ?? [];
+  const sections: {
+    title: string;
+    markdown?: string;
+    blocks: Post["description"];
+  }[] = [{ title: "", blocks: [] }];
+  for (const block of blocks) {
+    if (block.style === "h2")
+      sections.push({ title: toPlainText(block), blocks: [] });
+    else sections[sections.length - 1].blocks.push(block);
+  }
+  if (post.markdown) {
+    const [opening, ...parts] = post.markdown.split(/^## /m);
+    sections[0].markdown = opening;
+    for (const part of parts) {
+      const [heading, ...body] = part.split("\n");
+      sections.push({ title: heading, markdown: body.join("\n"), blocks: [] });
+    }
+  }
+  const words = (post.markdown ?? toPlainText(blocks))
+    .trim()
+    .split(/\s+/).length;
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
+    <article
+      className="journal"
+      style={
+        { "--tone": experiment?.color ?? "#a83013" } as React.CSSProperties
+      }
     >
-      <Card className="overflow-hidden shadow-lg hover:shadow-blue-500/20 transition-shadow">
-        {post.videoUrl && youtubeVideoId && (
-          <div className="flex justify-center mb-6 px-4">
-            <div className="w-full max-w-2xl aspect-video shadow-md rounded-xl border border-blue-200">
-              <iframe
-                src={`https://www.youtube.com/embed/${youtubeVideoId}`}
-                title={`YouTube video player for ${post.title}`}
-                frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                loading="lazy"
-                className="rounded-xl w-full h-full"
-              />
+      <Link className="journalMeta" href="/#writing">
+        ← All writing
+      </Link>
+      <header>
+        <div>
+          <div className="journalMeta">
+            {experiment && <>Project · {experiment.dates} &nbsp; / &nbsp; </>}
+            {Math.ceil(words / 220)} min read
+          </div>
+          <h1>{title}</h1>
+          <p>{experiment?.intro ?? post.summary}</p>
+        </div>
+        {experiment && <ExperimentArt experiment={experiment} large />}
+      </header>
+      <div className="journalBody">
+        <aside>
+          <div className="journalMeta">In this article</div>
+          {sections.map(
+            (section, i) =>
+              section.title && (
+                <a key={i} href={"#part-" + i}>
+                  {section.title}
+                </a>
+              ),
+          )}
+          {experiment && <a href="#example">Interactive example ↗</a>}
+          {video && <a href="#demo">Video demo ↗</a>}
+          {post.techStack?.length ? (
+            <details>
+              <summary>Tools used</summary>
+              {post.techStack.join(" · ")}
+            </details>
+          ) : null}
+        </aside>
+        <div className="proseBody">
+          {sections.map(({ title: heading, blocks, markdown }, i) => (
+            <div key={i}>
+              {heading && <h2 id={"part-" + i}>{heading}</h2>}
+              {markdown ? (
+                <Markdown>{markdown}</Markdown>
+              ) : (
+                <PortableText value={blocks} />
+              )}
+              {experiment && i === Math.min(1, sections.length - 1) && (
+                <div id="example">
+                  <ExperimentDemo kind={experiment.kind} />
+                </div>
+              )}
+              {video && i === Math.min(3, sections.length - 1) && (
+                <figure id="demo">
+                  <iframe
+                    src={"https://www.youtube-nocookie.com/embed/" + video}
+                    title={title + " demo"}
+                    loading="lazy"
+                    allowFullScreen
+                  />
+                  <figcaption className="journalMeta">
+                    Project demo ·{" "}
+                    <a href={"https://youtu.be/" + video}>
+                      Watch on YouTube ↗
+                    </a>
+                  </figcaption>
+                </figure>
+              )}
             </div>
-          </div>
-        )}
-        <div className="lg:grid lg:grid-cols-3 lg:gap-6">
-          <div className="lg:col-span-2">
-            <CardHeader className="flex flex-col items-center text-center justify-center lg:items-start lg:text-left">
-              <div className="flex flex-wrap gap-2 mb-4 justify-center ">
-                {post.techStack?.map((tech: string) => (
-                  <Badge
-                    key={tech}
-                    className="bg-blue-50 text-blue-700 border-blue-200"
-                  >
-                    {tech}
-                  </Badge>
-                ))}
-              </div>
-            </CardHeader>
-            <CardContent>
-              <div className="prose lg:prose-xl text-gray-600">
-                <PortableText
-                  value={post.description}
-                  components={portableTextComponents}
-                />
-              </div>
-            </CardContent>
-          </div>
-          <div className="lg:col-span-1 p-4 lg:p-0">
-            {/* PM Insights Sidebar */}
-            <div className="space-y-6">
+          ))}
+          {post.problem || post.hypothesis || post.learnings?.length ? (
+            <details className="notesBox">
+              <summary>Project notes</summary>
               {post.problem && (
-                <Card className="bg-blue-50 border-blue-200">
-                  <CardHeader className="pb-3">
-                    <CardTitle className="text-lg text-blue-700 flex items-center gap-2">
-                      <span>🔍</span> The Problem
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-sm text-gray-700">{post.problem}</p>
-                  </CardContent>
-                </Card>
+                <>
+                  <h3>Problem</h3>
+                  <p>{post.problem}</p>
+                </>
               )}
               {post.hypothesis && (
-                <Card className="bg-blue-50 border-blue-200">
-                  <CardHeader className="pb-3">
-                    <CardTitle className="text-lg text-blue-700 flex items-center gap-2">
-                      <span>💡</span> Hypothesis
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-sm text-gray-700">{post.hypothesis}</p>
-                  </CardContent>
-                </Card>
+                <>
+                  <h3>Hypothesis</h3>
+                  <p>{post.hypothesis}</p>
+                </>
               )}
-              {post.learnings && post.learnings.length > 0 && (
-                <Card className="bg-blue-50 border-blue-200">
-                  <CardHeader className="pb-3">
-                    <CardTitle className="text-lg text-blue-700 flex items-center gap-2">
-                      <span>📚</span> Key Learnings
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <ul className="space-y-2">
-                      {post.learnings.map((learning, idx) => (
-                        <li key={idx} className="text-sm text-gray-700 flex gap-2">
-                          <span className="text-blue-700 font-bold">•</span>
-                          <span>{learning}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </CardContent>
-                </Card>
-              )}
-            </div>
-          </div>
+              {post.learnings?.length ? (
+                <>
+                  <h3>Key lessons</h3>
+                  <ul>
+                    {post.learnings.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </>
+              ) : null}
+            </details>
+          ) : null}
+          {next && (
+            <Link className="nextEssay" href={"/posts/" + next.slug}>
+              <span className="journalMeta">Next article ↗</span>
+              {experimentFor(next.slug)?.title ?? next.title}
+            </Link>
+          )}
         </div>
-      </Card>
-    </motion.div>
+      </div>
+    </article>
   );
 }

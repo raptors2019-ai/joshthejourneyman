@@ -12,7 +12,12 @@ export default function Navbar() {
   if (path === "/anju" || path === "/about" || path.startsWith("/posts/"))
     return (
       <header className="paperbar">
-        <Link href="/">✳ Josh Singarayer</Link>
+        <Link href="/">
+          <span aria-hidden="true" className="paperStar">
+            ✳
+          </span>{" "}
+          Josh Singarayer
+        </Link>
         <Link href="/#work">Work</Link>
         <Link href="/#writing">Writing</Link>
         <Link href="/#reach">Contact ↗</Link>

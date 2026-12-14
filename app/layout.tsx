@@ -24,8 +24,10 @@ export const metadata: Metadata = {
     locale: "en_US",
     type: "website",
   },
+  manifest: "/site.webmanifest",
   icons: {
-    icon: "/favicon.ico",
+    icon: { url: "/mark.svg", type: "image/svg+xml", sizes: "any" },
+    apple: "/apple-touch-icon.png",
   },
 };
 

@@ -1,10 +1,12 @@
 "use client";
+import { resumeLink } from "@/lib/contact";
 import Image from "next/image";
 import { ArrowDown, ArrowUpRight, AudioLines, Pause, Play } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import Waves from "./Waves";
 
 export default function Stage({ paper }: { paper: boolean }) {
+  const stage = useRef<HTMLDivElement>(null);
   const [paused, setPaused] = useState(false);
   const [shape, setShape] = useState(0);
   useEffect(() => {
@@ -14,6 +16,38 @@ export default function Stage({ paper }: { paper: boolean }) {
     motion.addEventListener("change", sync);
     return () => motion.removeEventListener("change", sync);
   }, []);
+  useEffect(() => {
+    const el = stage.current;
+    if (!paper || paused || !el) return;
+    let frame = 0;
+    function move(event: PointerEvent) {
+      if (event.pointerType !== "mouse" || !el) return;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const rect = el.getBoundingClientRect();
+        el.style.setProperty(
+          "--dx",
+          ((event.clientX - rect.left) / rect.width - 0.5) * 18 + "px",
+        );
+        el.style.setProperty(
+          "--dy",
+          ((event.clientY - rect.top) / rect.height - 0.5) * 18 + "px",
+        );
+      });
+    }
+    function reset() {
+      cancelAnimationFrame(frame);
+      el?.style.removeProperty("--dx");
+      el?.style.removeProperty("--dy");
+    }
+    el.addEventListener("pointermove", move);
+    el.addEventListener("pointerleave", reset);
+    return () => {
+      reset();
+      el.removeEventListener("pointermove", move);
+      el.removeEventListener("pointerleave", reset);
+    };
+  }, [paper, paused]);
   const pause = (
     <button
       aria-label={paused ? "Play animation" : "Pause animation"}
@@ -23,27 +57,24 @@ export default function Stage({ paper }: { paper: boolean }) {
     </button>
   );
   return (
-    <div
-      className={paused ? "stage stopped" : "stage"}
-      onPointerMove={(e) => {
-        const el = e.currentTarget;
-        const rect = el.getBoundingClientRect();
-        el.style.setProperty(
-          "--dx",
-          ((e.clientX - rect.left) / rect.width - 0.5) * 28 + "px",
-        );
-        el.style.setProperty(
-          "--dy",
-          ((e.clientY - rect.top) / rect.height - 0.5) * 28 + "px",
-        );
-      }}
-    >
+    <div className={paused ? "stage stopped" : "stage"} ref={stage}>
       {!paper && <Waves paused={paused} shape={shape} />}
       <nav>
-        <a href="#top" className="wordmark">
+        <a
+          href="#top"
+          className="wordmark"
+          aria-label="Josh Singarayer, back to top"
+        >
           {paper ? (
             <>
-              <b>✳</b> JS.
+              <svg aria-hidden="true" viewBox="0 0 64 64" className="asterisk">
+                <path
+                  d="M32 7v50M7 32h50M14 14l36 36m0-36L14 50"
+                  stroke="currentColor"
+                  strokeWidth="6"
+                />
+              </svg>{" "}
+              JS.
             </>
           ) : (
             <>
@@ -95,9 +126,7 @@ export default function Stage({ paper }: { paper: boolean }) {
             </div>
           </div>
           <div className="colophon caption">
-            <a href="mailto:joshuasingarayer@gmail.com?subject=R%C3%A9sum%C3%A9%20request">
-              Request résumé ↗
-            </a>
+            <a href={resumeLink}>Request résumé ↗</a>
             {pause}
           </div>
         </>
