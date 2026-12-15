@@ -592,23 +592,215 @@
   justify-content: space-between;
   margin-bottom: 1%;
 }
-.studioScene {
-  width: 100%;
+.studioStage {
+  position: relative;
+  aspect-ratio: 640 / 400;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #2a2239;
+}
+.studioStage > * {
+  position: absolute;
+  transition: opacity 0.45s;
+}
+.clipArt {
   display: block;
+  width: 100%;
+  height: 100%;
 }
-.playHead {
-  animation: scanStudio 8s linear infinite;
+.studioClip {
+  overflow: hidden;
+  border-radius: 4px;
+  transition:
+    left 0.85s cubic-bezier(0.3, 0.75, 0.25, 1),
+    top 0.85s cubic-bezier(0.3, 0.75, 0.25, 1),
+    width 0.85s cubic-bezier(0.3, 0.75, 0.25, 1),
+    height 0.85s cubic-bezier(0.3, 0.75, 0.25, 1),
+    opacity 0.45s;
 }
-@keyframes scanStudio {
+.studioClip b {
+  position: absolute;
+  left: 5%;
+  top: 6%;
+  display: grid;
+  place-items: center;
+  width: max(17px, 3.6cqw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffcb76;
+  color: #241a30;
+  font: 700 max(11px, 2.1cqw) / 1 var(--font-geist-sans);
+  opacity: 0;
+  transform: scale(0.4);
+  transition:
+    opacity 0.3s,
+    transform 0.3s;
+}
+.studioStage:is([data-step="claude"], [data-step="codex"]) .studioClip b {
+  opacity: 1;
+  transform: none;
+}
+/* Near-copies are set aside during the edit, then return as alternate takes. */
+.studioClip.spare {
+  opacity: 0;
+}
+.studioStage[data-step="icloud"] .spare {
+  opacity: 0.38;
+}
+.studioStage[data-step="premiere"] .spare {
+  opacity: 1;
+}
+.studioMonitor {
+  left: 3.75%;
+  top: 6%;
+  width: 58.125%;
+  height: 59%;
+  overflow: hidden;
+  border-radius: 4px;
+}
+.studioNote {
+  left: 64.5%;
+  top: 6%;
+  width: 31.75%;
+  height: 59%;
+  padding: 3.2cqw 2.6cqw;
+  border-radius: 4px;
+  background: #fff6e9;
+  color: #241a30;
+  font-size: clamp(12px, 2.9cqw, 25px);
+  line-height: 1.25;
+  animation: studio-note 0.5s 0.25s ease-out backwards;
+}
+.studioNote b {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  margin-bottom: 0.7em;
+  font-size: clamp(11px, 2.1cqw, 18px);
+  line-height: 1.15;
+}
+.studioNote svg {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+}
+@keyframes studio-note {
   from {
-    transform: translateX(1%);
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.studioStage:is([data-step="icloud"], [data-step="premiere"])
+  :is(.studioMonitor, .studioNote) {
+  opacity: 0;
+}
+.studioPin {
+  position: absolute;
+  left: 46%;
+  top: 4%;
+  width: 11%;
+  height: auto;
+  fill: #ffcb76;
+  color: #241a30;
+  opacity: 0;
+}
+.studioStage[data-step="mac"] .studioPin {
+  opacity: 1;
+}
+/* Codex’s first pass crops the face. Grok flags it, then the shot pulls back. */
+.studioMonitor .clipArt {
+  transform-origin: 50% 100%;
+}
+.studioStage[data-step="codex"] .studioMonitor .clipArt {
+  transform: scale(1.9);
+}
+.studioStage[data-step="grok"] .studioMonitor .clipArt {
+  animation: studio-reframe 0.8s 1.9s cubic-bezier(0.3, 0.75, 0.25, 1) backwards;
+}
+@keyframes studio-reframe {
+  from {
+    transform: scale(1.9);
+  }
+}
+.studioCrop {
+  position: absolute;
+  inset: 5% 22% 42%;
+  border: max(2px, 0.5cqw) dashed #ffcb76;
+  opacity: 0;
+}
+.studioStage[data-step="grok"] .studioCrop {
+  animation: studio-flag 2.1s 0.4s;
+}
+@keyframes studio-flag {
+  12%,
+  80% {
+    opacity: 1;
+  }
+}
+.studioTracks {
+  inset: 0;
+  opacity: 0;
+  color: #bcaade;
+  font: 500 max(10px, 1.9cqw) / 1 var(--font-geist-mono);
+}
+.studioTracks span {
+  position: absolute;
+  left: 3%;
+  top: 18.5%;
+}
+.studioTracks span:nth-child(2) {
+  top: 45.5%;
+}
+.studioTracks span:nth-child(3) {
+  top: 73.5%;
+}
+.studioTracks svg {
+  position: absolute;
+  left: 12.5%;
+  top: 63.5%;
+  width: 83.75%;
+  height: 23%;
+  border-radius: 4px;
+  background: #1f5f54;
+  stroke: #8fe0c8;
+  stroke-width: 3;
+}
+.studioStage[data-step="premiere"] .studioTracks {
+  opacity: 1;
+}
+.studioHead {
+  top: 70%;
+  bottom: 4%;
+  left: 3.75%;
+  width: max(2px, 0.4cqw);
+  background: white;
+  opacity: 0;
+}
+.studioStage:is([data-step="codex"], [data-step="grok"], [data-step="premiere"])
+  .studioHead {
+  opacity: 1;
+  animation: studio-play 4.8s linear infinite;
+}
+.studioStage[data-step="premiere"] .studioHead {
+  top: 6%;
+  bottom: 10%;
+  animation-name: studio-play-tracks;
+}
+@keyframes studio-play {
+  to {
+    left: 96.25%;
+  }
+}
+@keyframes studio-play-tracks {
+  from {
+    left: 12.5%;
   }
   to {
-    transform: translateX(99%);
+    left: 96.25%;
   }
 }
-.studioPanel.paused .playHead,
-.publication:has(.stopped) .playHead {
+.studioPanel.held .studioHead,
+.publication:has(.stopped) .studioHead {
   animation-play-state: paused;
 }
 .studioSteps {
@@ -620,12 +812,12 @@
   content: "";
   position: absolute;
   top: clamp(19px, 4cqw, 40px);
-  left: 12%;
-  right: 12%;
+  left: 8%;
+  right: 8%;
   border-top: 2px dashed #bcaade75;
 }
 .studioSteps button {
-  width: 25%;
+  width: 16.667%;
   display: grid;
   justify-items: center;
   gap: 8px;
@@ -681,19 +873,34 @@
   .gameNav {
     margin: 10px 0;
   }
+  .studioStage {
+    aspect-ratio: 640 / 500;
+  }
+  .studioNote {
+    padding: 2.6cqw;
+  }
+  .studioNote b {
+    margin-bottom: 0.4em;
+  }
+  .studioSteps {
+    flex-wrap: wrap;
+    row-gap: 16px;
+  }
+  .studioSteps:before {
+    display: none;
+  }
+  .studioSteps button {
+    width: 33.333%;
+    font-size: 13px;
+  }
   .studioNotes {
-    min-height: 9em;
+    min-height: 10em;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .playHead {
-    animation: none;
-    transform: translateX(60%);
-  }
-  .studioBar button {
-    display: none;
-  }
-  .studioBar {
-    padding: 10px 0;
+  .studioStage,
+  .studioStage * {
+    animation: none !important;
+    transition: none !important;
   }
 }

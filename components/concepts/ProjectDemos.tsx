@@ -1,17 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import {
-  ChevronLeft,
-  ChevronRight,
-  RotateCcw,
-  Cloud,
-  Laptop,
-  Server,
-  Film,
-  Play,
-  Pause,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight, RotateCcw } from "lucide-react";
 
 // Habits newsletter “One More Move, Then Let Go”, move 15. The replies are analysis.
 const start = "r4rk1/ppp2p2/3p2qp/2b1p3/3nP2B/1P1P1N1P/1PP2PP1/R2QK2R";
@@ -189,119 +179,6 @@ export function NewsletterPuzzle() {
           </button>
         </div>
       </div>
-    </div>
-  );
-}
-
-const stages = [
-  {
-    label: "iCloud",
-    icon: Cloud,
-    title: "900 moments in New York",
-    detail:
-      "747 photos and 153 clips. I grouped similar shots and picked out the moments I wanted to keep.",
-  },
-  {
-    label: "My Mac",
-    icon: Laptop,
-    title: "A first cut in Studio",
-    detail:
-      "My footage and projects live here. I can pin feedback to a frame and compare different versions.",
-  },
-  {
-    label: "Grok Bot VM",
-    icon: Server,
-    title: "A second set of eyes",
-    detail:
-      "Grok reviews the cut. The bot and T3 coding agents can keep working even when my Mac is closed.",
-  },
-  {
-    label: "Premiere",
-    icon: Film,
-    title: "Room for a personal touch",
-    detail:
-      "Saph gets an editable timeline with alternate takes in their own sequence. She decides what makes the cut.",
-  },
-];
-
-export function StudioFlow() {
-  const [step, setStep] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const stage = stages[step];
-  return (
-    <div className={"studioPanel" + (paused ? " paused" : "")}>
-      <div className="studioBar">
-        <span>Studio &nbsp; / &nbsp; NYC</span>
-        <button
-          aria-label={paused ? "Play animation" : "Pause animation"}
-          onClick={() => setPaused(!paused)}
-        >
-          {paused ? <Play /> : <Pause />}
-        </button>
-      </div>
-      <svg className="studioScene" viewBox="0 0 640 170" aria-hidden="true">
-        <rect width="640" height="170" fill="#ff7148" />
-        <circle cx="427" cy="79" r="64" fill="#ffda78" />
-        <path
-          fill="#bb4350"
-          d="M0 118V66H54V99H102V45H139V95H181V58H235V93H282V36H312V90H381V71H397V95H442V56H472V87H555V33H595V71H640V170H0Z"
-        />
-        <path
-          fill="#291e39"
-          d="M0 170V88H38V121H84V72H115V126H147V77H160V50H166L172 13L178 50H185V77H198V139H257V102H302V126H336V88H359V125H408V109H453V134H506V102H539V133H600V94H640V170Z"
-        />
-        <g stroke="#ffdb9c" strokeDasharray="5 6" strokeWidth="4">
-          {[0, 1, 2, 3].map((i) => (
-            <path
-              key={i}
-              d={`M155 ${90 + i * 10}h38 M92 ${84 + i * 10}h17 M268 ${113 + i * 10}h25 M610 ${102 + i * 10}h23`}
-            />
-          ))}
-        </g>
-        <path
-          d="M0 148H640M310 144V55H332V144M502 144V55H524V144"
-          fill="none"
-          stroke="#14141c"
-          strokeWidth="9"
-        />
-        <path
-          d="M200 143Q268 135 310 56H332Q414 200 502 56H524Q577 141 640 138"
-          fill="none"
-          stroke="#14141c"
-          strokeWidth="4"
-        />
-        <g className="playHead">
-          <path d="M0 0V170" stroke="white" strokeWidth="2" />
-          <path d="M-9 0H9L0 13Z" fill="white" />
-        </g>
-      </svg>
-      <div
-        className="studioSteps"
-        role="group"
-        aria-label="Explore the Studio workflow"
-      >
-        {stages.map(({ label, icon: Icon }, i) => (
-          <button
-            key={label}
-            aria-pressed={i === step}
-            onClick={() => setStep(i)}
-          >
-            <Icon />
-            <span>{label}</span>
-          </button>
-        ))}
-      </div>
-      <div aria-live="polite" className="studioNotes" key={step}>
-        <h4>{stage.title}</h4>
-        {stage.detail}
-      </div>
-      <button
-        className="studioNext"
-        onClick={() => setStep((step + 1) % stages.length)}
-      >
-        0{step + 1} / 04 &nbsp; {step === 3 ? "Start again" : "Next step"}{" "}
-        <ChevronRight />
-      </button>
     </div>
   );
 }
