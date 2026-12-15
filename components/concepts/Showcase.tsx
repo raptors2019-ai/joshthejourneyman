@@ -30,12 +30,12 @@ const projects = [
     name: "Habits Chess Coach",
     label: "Product experimentation",
     dates: "Jul–Dec 2026",
-    title: "Giving chess practice a clear goal",
-    body: "My first chess tutor struggled to explain open-ended strategy. I shifted toward puzzles with a verifiable answer. In Habits, players can practice one pattern at a time, like a back-rank mate.",
+    title: "Turning my own games into practice",
+    body: "I use Habits to review my games, replay tactics I missed and see which mistakes keep coming back across ten games.",
     image: "/habits.png",
     alt: "A back-rank mate puzzle in the Habits trainer",
-    href: "/posts/ai-chess-tutor",
-    action: "Read the original experiment",
+    href: "/posts/ai-chess-tutor#habits",
+    action: "Read the 2026 update",
   },
 ];
 export default function Showcase() {

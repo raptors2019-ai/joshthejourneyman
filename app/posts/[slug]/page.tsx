@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 // app/posts/[slug]/page.tsx
 import { client, urlFor } from "@/lib/sanity";
 import { notFound } from "next/navigation"; // Add this import
@@ -13,6 +15,7 @@ export interface Post {
   slug: { current: string; _type: "slug" };
   summary?: string;
   markdown?: string;
+  habitsUpdate?: string;
   description: PortableTextBlock[];
   videoUrl?: string;
   techStack?: string[];
@@ -95,7 +98,14 @@ export default async function PostPage({
   const posts = await articles();
   const index = posts.findIndex((item) => item.slug === post.slug.current);
   const next = posts.length > 1 ? posts[(index + 1) % posts.length] : undefined;
-  return <PostContent post={post} next={next} />;
+  const habitsUpdate =
+    post.slug.current === "ai-chess-tutor"
+      ? await readFile(
+          path.join(process.cwd(), "writing", "chess-2026.md"),
+          "utf8",
+        )
+      : undefined;
+  return <PostContent post={{ ...post, habitsUpdate }} next={next} />;
 }
 
 export const revalidate = 300;
