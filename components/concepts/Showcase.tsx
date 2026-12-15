@@ -1,4 +1,5 @@
 "use client";
+import { NewsletterPuzzle, StudioFlow } from "./ProjectDemos";
 import Image from "next/image";
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
@@ -19,21 +20,21 @@ const projects = [
     name: "Studio",
     label: "Multi-agent video editing",
     dates: "Nov–Dec 2026",
-    title: "Can three models edit a travel film?",
-    body: "I built a local editor that turned 900 photos and clips into a trip recap. Grok directs, Claude plans the cut and ChatGPT reviews it. I can pin feedback to a frame and compare versions.",
+    title: "From camera roll to first cut",
+    body: "I built Studio to turn my New York footage into a recap. Then I connected it to a team of AI agents and added a Premiere handoff so Saph could finish edits in her own style.",
     image: "",
     alt: "",
-    href: "",
-    action: "",
+    href: "/posts/t3-code",
+    action: "Read the Studio story",
   },
   {
     name: "Habits Chess Coach",
     label: "Product experimentation",
     dates: "Jul–Dec 2026",
     title: "Turning my own games into practice",
-    body: "I use Habits to review my games, replay tactics I missed and see which mistakes keep coming back across ten games.",
-    image: "/habits.png",
-    alt: "A back-rank mate puzzle in the Habits trainer",
+    body: "Every ten games, Habits sends me a newsletter with positions worth revisiting. Try this one from “One More Move, Then Let Go” and compare my move with Stockfish’s pick.",
+    image: "",
+    alt: "",
     href: "/posts/ai-chess-tutor#habits",
     action: "Read the 2026 update",
   },
@@ -56,7 +57,7 @@ export default function Showcase() {
         ))}
       </div>
       <article className="feature" key={item.name} aria-live="polite">
-        <div className="proof">
+        <div className={item.image ? "proof" : "projectDemo"}>
           {item.image ? (
             <Image
               src={item.image}
@@ -65,20 +66,10 @@ export default function Showcase() {
               height={800}
               sizes="(max-width:760px) 90vw, 52vw"
             />
+          ) : item.name === "Studio" ? (
+            <StudioFlow />
           ) : (
-            <div className="timeline">
-              <div className="caption">
-                Studio &nbsp; / &nbsp; How a cut comes together
-              </div>
-              {["Grok · Direction", "Claude · Editing", "ChatGPT · Review"].map(
-                (step, i) => (
-                  <div key={step} className="track">
-                    <span>{step}</span>
-                    <i style={{ marginLeft: i * 14 + "%" }} />
-                  </div>
-                ),
-              )}
-            </div>
+            <NewsletterPuzzle />
           )}
         </div>
         <div>
