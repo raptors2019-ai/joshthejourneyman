@@ -94,6 +94,14 @@
 .recap .chapters > p:first-child {
   margin-top: 0;
 }
+.chapters h3 {
+  margin-top: 2em;
+  font-size: clamp(23px, 2vw, 34px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
 .chapters p {
   font-size: clamp(18px, 1.4vw, 23px);
   line-height: 1.65;

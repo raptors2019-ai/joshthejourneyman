@@ -1,41 +1,39 @@
-When I help someone get started with Claude, I’m tempted to show them the most impressive thing I’ve built. With my friend [Saphera Peters](https://www.sapherapeters.com/), the example I keep coming back to is a payment link.
+My friend [Saphera Peters](https://www.sapherapeters.com/) is an illustrator who runs her own art business. Saph knew exactly how she wanted people to experience her work. Getting her website to look that way was another story.
 
-Saph is an illustrator and business owner. When she finishes a project, she still has to invoice the client, update her portfolio and figure out how to share the work. Each of those jobs has a different audience. She already knows what a good result looks like for each one.
+She was paying more than she wanted to for Wix, and changes that seemed simple to her were often a pain to make. She didn’t have much of a technical background. If we built her a new site and she had to come to me every time she wanted to change something, we’d have traded one headache for another.
 
-That gave us a much better starting point than a tour of an AI app.
+So when we sat down together, I wanted to figure out two things. What did she wish she could change about the site? And which of those changes would she be excited to try herself?
 
-## Start with something she can judge
+## Learning Claude one change at a time
 
-Claude Artifacts gave us a way to make an idea visible. Instead of trying to describe an entire workflow up front, Saph could look at something on screen, decide what felt off and ask for a change. She made a range of artifacts as she experimented.
+I helped Saph build a new site and walked her through Claude Code as we went. We’d pick one thing she wanted to change, work out how to ask for it and look at the result together. When something went wrong, we’d sit down one-on-one and troubleshoot it.
 
-That matters when you’re bringing someone into a technical tool. It’s hard to know whether you’ve written a good prompt. It’s much easier to say that a client might miss the payment button or that a page doesn’t feel like your brand.
+One of the most useful things I could show her was how to give Claude an example. Take the grid on her homepage. The site used to shuffle the artwork. Saph wanted control over which pieces appeared next to each other and what someone saw first.
 
-Here’s how I’d turn three everyday requests into small experiments. These are example prompts you can adapt.
+She laid out the work herself in a grid planner. That gave us a reference we could use to get the order right on the site. She could look at the result and tell immediately whether it matched what she had in mind.
 
-## Follow the invoice all the way to the client
+Here’s an example of how I’d coach someone through that change.
 
-I helped Saph put a payment link on her invoices. On its own, that sounds like a tiny website feature. Think about the experience from the other side, though. A client opens an invoice, checks what they owe, pays and needs a receipt for their records.
+## The moment it started to stick
 
-We could walk through that whole sequence together. The work grew to include a branded invoice page and a downloadable receipt. It gave us concrete things to check, from whether the totals were clear to what the client received after paying.
+I’ve noticed that when someone has an idea they really want to see through, they’ll come back to it even after a frustrating first attempt. That’s the part of learning a new tool I try to pay the most attention to. What would make this person want to open it again tomorrow?
 
-It also gave Saph a useful question to bring to other parts of her business. **What happens just before and just after the task I’m trying to improve?**
+With Saph, the ideas were already there. She built out her portfolio using Claude Design and experimented with Claude Artifacts. Once the site was in place, we could tackle smaller frustrations in the business, too. One of those was giving clients a link to pay directly from an invoice.
 
-## Making her own website changes
+Somewhere along the way, the thing I’d been hoping for happened. **Saph started pushing changes, opening pull requests and merging them on her own.** She could have an idea for the site and get it live without waiting for me.
 
-An illustrator can finish a project long before it appears in their portfolio. There’s still a page to lay out, images to order and a mobile version to check. I helped Saph get comfortable using Claude Code to update her site.
+## What would a social media coordinator do for her?
 
-The part I wanted her to feel confident about was directing the change. She could specify which piece should lead, what to leave alone and how the page should look on a phone. Those are creative decisions she already makes. Claude Code gave her a way to carry them through to the website.
+As her business evolved, so did the kind of help she wanted. Saph was sharing work across Instagram, TikTok, YouTube and LinkedIn. Keeping up with how her content was doing meant checking four different places, then figuring out what to do with that information.
 
-## A coordinator for social content
+I introduced her to Grok Bot because I wanted her to try a personal agent that could bring things to her attention without waiting for her to ask. We set it up as a social media coordinator to report on how her content was performing across platforms and suggest ideas for what to try next.
 
-With social media, the challenge was keeping track of the work around each post. I helped her set up coordinator bots with Grok Bot to help manage that process.
+The question I like here is one she could actually use when planning her week. If a project got attention on one platform, was there a part of the story worth sharing differently on another?
 
-A useful distinction here is between coordinating a post and deciding what to say. A bot can help organize ideas and flag what still needs attention. Saph knows which work she wants to share, when it’s ready and what sounds like her.
+We also explored where an agent could help on the client side of the business, from finding prospective clients and drafting pitches to keeping up with her inbox.
 
-## The sign onboarding worked
+## What I’d take into my next session
 
-Saph is now a Lead Creator at Claymoo and uses AI daily. What stands out to me is the range of places she’s found for it, from the business side of invoicing to the creative choices she makes on her site.
+Saph is now a Lead Creator at Claymoo and uses AI daily. When I think about what I learned from helping her, I keep coming back to that homepage grid. I could explain how to make a change in code. She could explain why two pieces of art belonged next to each other. We needed both to get the page right.
 
-I think of an AI-first mindset as a habit of asking a question early. When a familiar task comes up, which part could I hand off, and how would I know it was done well?
-
-That’s how I want to approach onboarding at work, too. Sit with someone while they do a real task. Give them a first result they can critique. Then let them pick the next problem.
+That’s how I approach helping someone get comfortable with AI now. Find a problem they already care about. Sit with them through the awkward parts. And when they have an idea of their own, give them room to run with it.

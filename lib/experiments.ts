@@ -5,29 +5,29 @@ export const experiments = {
   "claude-for-a-creative-business": {
     kind: "onboarding",
     dates: "Jul–Nov 2026",
-    title: "Helping a Creative Business Owner Get Started with Claude",
+    title: "How Saph Took Over Her Own Website with Claude",
     intro:
-      "My friend Saphera wanted to run her business and share her work. We started with tasks she knew by heart, from sending an invoice to updating her portfolio.",
+      "I helped a friend move her art business off Wix. The part I’m proudest of is that she can now change the site, review the work and publish it herself.",
     color: "#b4205b",
     position: "left",
     art: "/fieldnotes.png",
   },
   "t3-code": {
     kind: "tooling",
-    dates: "Dec 2026",
-    title: "Getting More Out of My AI Subscriptions with T3 Code",
+    dates: "Nov–Dec 2026",
+    title: "What Can I Build Now That I Couldn’t Six Months Ago?",
     intro:
-      "How I’m using one workspace to experiment with Claude Code and Codex, compare designs and put a second agent to work on review.",
+      "Whenever a new model comes out, I revisit an idea I couldn’t quite pull off before. This time I wanted to see what I could build by getting my favourite AI tools to work together.",
     color: "#6936aa",
     position: "right",
     art: "/fieldnotes.png",
   },
   "ai-chess-tutor": {
     kind: "chess",
-    dates: "Apr–May 2025",
+    dates: "Apr–May 2025 · Updated Dec 2026",
     title: "Building an AI Chess Tutor",
     intro:
-      "I wanted AI to explain any chess move. The tutor became more useful when I gave it a smaller problem with an answer I could check.",
+      "In 2025, I built a tutor to explain the best move. In 2026, I built Habits Chess Coach to answer a question I keep asking after my own games. What should I practice next?",
     color: "#b93613",
     position: "left",
   },

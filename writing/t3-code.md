@@ -1,31 +1,27 @@
-I like trying new coding tools. I’m less excited about paying for another subscription every time I want to try a different way of working.
+I kept seeing people on X talk about [T3 Code](https://t3.codes/). What sold me was the idea of a “harness for harnesses.”
 
-What caught my attention about [T3 Code](https://t3.codes/) was that I could bring the coding agents I already use into one workspace. I’ve been using it to rebuild the portfolio you’re reading.
+I was already bouncing between Claude Code, Codex and Grok Bot. I’d start with an idea in one, ask another to poke holes in it, then paste the feedback into the first window. T3 Code gave me one place to work with my coding agents.
 
-## A “harness for harnesses”
+## What happens when they work together?
 
-That’s my shorthand for it. A model can suggest a change. A coding harness like Claude Code or Codex gives the model tools to read a project, edit files, run a build and inspect what happened.
+Video was a fun place to try this. I’ve been blown away by how well **GPT-6.3 Astra in Codex** handles video editing. Grok Bot is especially good at watching a reel and picking out what makes it work. I like using Claude to turn those observations into a plan I can play with.
 
-T3 Code sits one level up. It gives me a place to work with those harnesses, follow separate threads and see the changes they produce. Each provider still handles its own access and usage limits. The [T3 Code guide](https://t3.codes/docs) explains how the connections work.
+Things get interesting when I ask one model to review another’s work. Sometimes the best idea comes from where they disagree.
 
-Here’s how I’d divide a portfolio change across that setup.
+## Making New York feel like our trip
 
-## One website, three very different directions
+I had 900 photos and clips from New York. Could we turn them into something we’d actually watch again?
 
-For this redesign I wanted to see what the newer models could do with the same material. I tried a pixel-art mountain landscape, a dark page with a responsive particle field and an editorial layout built around a paper collage.
+The first cut looked like a tourism ad. I had one big note. **More of us, less New York.** A few rounds later, we had photo booth strips, quick cuts and collages of moments from across the week.
 
-The interesting part was comparing them with a real question in mind. If a recruiter spent fifteen seconds here, what would they remember about my work?
+I started sending the bot trending reels I liked. What gave them that energy? Could we get a similar feel with our own footage? Soon I was asking the coding agents to build the effects I liked into Studio, my editing app.
 
-The mountain scene was fun. The editorial version gave me room to tell a story about ten months at Anju, show the tools I’d built and explain what I learned. I kept that direction and changed the structure around it.
+## What would make this useful for Saph?
 
-## Where a second agent earns its place
+My friend [Saph](/posts/claude-for-a-creative-business) edits regularly and has her own rhythm. When we compared two edits of the same footage, she cut almost twice as often as the bot did.
 
-I’d rather spend my next block of usage testing a decision than generating another version of a page I already like. For a review, I can give a second agent the branch and a specific question. Does the résumé link work everywhere? Can someone read the article on a small phone? Do the numbers in the recap actually support the claims?
+For me, a finished video was the goal. For Saph, the most useful thing I could give her was **a first cut she could open in Premiere Pro**. She could swap takes, change the pacing and make it hers.
 
-One example from this site was a row of ten score markers in the math article. It fit on a typical phone. At 320 pixels wide, the last marker stuck out past the edge. A browser check caught it, and the fix was small. A screenshot of the desktop version would never have told me that.
+Sharing the tool also meant thinking about what happened when I closed my laptop. I used the virtual machine I already had through Grok Bot to run T3 Code, the coding agents and the editing bot. Studio’s footage and project data still live on my Mac.
 
-## What I’m trying to get more of
-
-My goal with subscriptions is to get more finished work out of the tools I already pay for. Sometimes that means trying another agent. Sometimes it means giving the current one a better example or a smaller task.
-
-The experiment I want to run next is a repeatable handoff. One agent makes a change, another checks it against a short list of acceptance criteria, and the first gets a chance to fix what failed. I want to measure how often that loop saves me a review cycle and how often it just spends more of my allowance.
+I went in curious about the models. Watching Saph edit taught me the part I’ll remember. Sometimes the best place for AI to stop is exactly where someone else wants to take over.

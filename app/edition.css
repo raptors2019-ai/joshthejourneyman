@@ -178,57 +178,9 @@
   place-items: center;
   aspect-ratio: 1.52;
 }
-.proof img,
-.timeline {
+.proof img {
   width: 100%;
   box-shadow: 0 12px 30px #27211a26;
-}
-.timeline {
-  container-type: inline-size;
-  position: relative;
-  background: #20201f;
-  color: white;
-  padding: 7%;
-  overflow: hidden;
-}
-.timeline .caption {
-  margin-bottom: 7%;
-}
-.track {
-  display: flex;
-  align-items: center;
-  padding: 3% 0;
-  border-top: 1px solid #ffffff40;
-  font-size: clamp(10px, 1vw, 20px);
-}
-.track span {
-  width: 37%;
-}
-.track i {
-  width: 32%;
-  height: 2em;
-  background: #ff623c;
-}
-.track:nth-child(3) i {
-  background: #d4c4ff;
-}
-.track:last-child i {
-  background: #ffe08a;
-}
-.timeline:after {
-  content: "";
-  position: absolute;
-  left: 40%;
-  top: 29%;
-  height: 64%;
-  width: 2px;
-  background: white;
-  animation: scrub 3.2s ease-in-out both;
-}
-@keyframes scrub {
-  to {
-    transform: translateX(48cqw);
-  }
 }
 .publication .essay {
   justify-content: flex-start;
@@ -388,23 +340,7 @@
 .publication .proof img {
   animation: settle 0.42s ease-out;
 }
-.publication .feature .track i {
-  transform-origin: left;
-  animation: fill-track 0.48s ease-out backwards;
-}
-.publication .track:nth-child(3) i {
-  animation-delay: 0.1s;
-}
-.publication .track:nth-child(4) i {
-  animation-delay: 0.2s;
-}
-@keyframes fill-track {
-  from {
-    transform: scaleX(0);
-  }
-}
-.publication:has(.stopped) :is(.proof img, .track i),
-.publication:has(.stopped) .timeline::after {
+.publication:has(.stopped) .proof img {
   animation: none;
 }
 .publication .essay svg,
@@ -513,5 +449,251 @@
   }
   .publication .essay svg {
     grid-area: 1/2;
+  }
+}
+
+.projectDemo {
+  container-type: inline-size;
+  min-width: 0;
+}
+.projectDemo button:focus-visible {
+  outline: 3px solid #4286ee;
+  outline-offset: 2px;
+}
+.projectDemo h4 {
+  font: 400 clamp(26px, 5.6cqw, 52px) / 1 var(--display);
+  letter-spacing: -0.04em;
+  margin: 0 0 0.35em;
+}
+.puzzlePanel,
+.studioPanel {
+  font-size: clamp(15px, 2.3cqw, 21px);
+  line-height: 1.42;
+}
+.puzzlePanel {
+  display: grid;
+  grid-template-columns: 54% 1fr;
+  align-items: center;
+  gap: 5%;
+  background: #e4e6d7;
+  color: #172c24;
+  padding: 5%;
+}
+.gameGrid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  box-shadow: 0 10px 24px #10241926;
+  outline: 1px solid #16282040;
+}
+.gameGrid span {
+  position: relative;
+  aspect-ratio: 1;
+  background: #faf4df;
+  color: #345443;
+}
+.gameGrid
+  span:is(
+    :nth-child(16n + 2),
+    :nth-child(16n + 4),
+    :nth-child(16n + 6),
+    :nth-child(16n + 8),
+    :nth-child(16n + 9),
+    :nth-child(16n + 11),
+    :nth-child(16n + 13),
+    :nth-child(16n + 15)
+  ) {
+  background: #78957b;
+  color: white;
+}
+.gameGrid span.marked {
+  background: #ffca59;
+  color: #17251f;
+}
+.gameGrid svg {
+  width: 91%;
+  position: absolute;
+  inset: 4.5%;
+  filter: drop-shadow(0 1px 0 #fff6);
+}
+.gameGrid small,
+.gameGrid b {
+  position: absolute;
+  font: 600 clamp(7px, 1.12cqw, 12px) / 1 monospace;
+}
+.gameGrid small {
+  left: 2%;
+  top: 2%;
+}
+.gameGrid b {
+  right: 2%;
+  bottom: 2%;
+}
+.gameNotes strong,
+.studioBar,
+.studioNext {
+  font: 500 clamp(11px, 1.8cqw, 17px) / 1.4 var(--font-geist-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.gameNotes strong {
+  display: block;
+  margin-bottom: 1em;
+}
+.gameChoices,
+.gameNav,
+.studioBar,
+.studioNext {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.gameChoices {
+  margin: 1em 0;
+}
+.gameChoices button {
+  border: 1px solid #1a392c;
+  border-radius: 4px;
+  flex: 1;
+  padding: 9px;
+  font-weight: 600;
+}
+.gameChoices button:hover,
+.gameChoices button[aria-pressed="true"] {
+  background: #173e30;
+  color: white;
+}
+.gameNav {
+  margin-top: 1em;
+  justify-content: space-between;
+  border-top: 1px solid #163f2e44;
+  padding-top: 0.5em;
+  gap: 0;
+}
+.gameNav button,
+.studioBar button {
+  padding: 8px;
+}
+.gameNav button:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+.gameNav svg,
+.studioBar svg,
+.studioNext svg {
+  width: 19px;
+  height: 19px;
+}
+.studioPanel {
+  background: #1e1929;
+  color: #fff6e9;
+  padding: 2% 5% 4%;
+}
+.studioBar {
+  justify-content: space-between;
+  margin-bottom: 1%;
+}
+.studioScene {
+  width: 100%;
+  display: block;
+}
+.playHead {
+  animation: scanStudio 8s linear infinite;
+}
+@keyframes scanStudio {
+  from {
+    transform: translateX(1%);
+  }
+  to {
+    transform: translateX(99%);
+  }
+}
+.studioPanel.paused .playHead,
+.publication:has(.stopped) .playHead {
+  animation-play-state: paused;
+}
+.studioSteps {
+  display: flex;
+  margin: 5% 0;
+  position: relative;
+}
+.studioSteps:before {
+  content: "";
+  position: absolute;
+  top: clamp(19px, 4cqw, 40px);
+  left: 12%;
+  right: 12%;
+  border-top: 2px dashed #bcaade75;
+}
+.studioSteps button {
+  width: 25%;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  position: relative;
+  font-weight: 550;
+  font-size: clamp(11px, 2.15cqw, 20px);
+}
+.studioSteps svg {
+  background: #392e50;
+  color: #d5c5ff;
+  width: clamp(38px, 8cqw, 80px);
+  height: auto;
+  padding: 7%;
+  border-radius: 50%;
+  transition: transform 0.25s;
+}
+.studioSteps button:hover svg {
+  transform: translateY(-3px);
+}
+.studioSteps button[aria-pressed="true"] svg {
+  background: #ffcb76;
+  color: #241a30;
+}
+.studioSteps button[aria-pressed="true"] {
+  color: #ffcb76;
+}
+.studioNotes {
+  min-height: 7.3em;
+  color: #dfd8eb;
+}
+.studioNotes h4 {
+  color: white;
+  font-size: clamp(24px, 4.6cqw, 44px);
+}
+.studioNext {
+  margin-left: auto;
+  padding: 10px 0;
+  color: #ffcb76;
+}
+@container (max-width:560px) {
+  .puzzlePanel {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .gameGrid {
+    width: min(100%, 320px);
+    margin: auto;
+  }
+  .gameNotes strong {
+    margin-bottom: 6px;
+  }
+  .gameChoices,
+  .gameNav {
+    margin: 10px 0;
+  }
+  .studioNotes {
+    min-height: 9em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .playHead {
+    animation: none;
+    transform: translateX(60%);
+  }
+  .studioBar button {
+    display: none;
+  }
+  .studioBar {
+    padding: 10px 0;
   }
 }

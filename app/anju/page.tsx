@@ -4,9 +4,9 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import "./recap.css";
 
 export const metadata = {
-  title: "10 months at Anju | Josh Singarayer",
+  title: "10 months at Anju · 2026 in review | Josh Singarayer",
   description:
-    "Five projects and what I learned about building AI tools with the teams who use them.",
+    "Five major projects, what I learned as AI Product Owner at Anju in 2026, and my goals for 2027.",
   robots: { index: false },
 };
 
@@ -29,8 +29,8 @@ const stories = [
     title: "One interview led to two teams",
     paragraphs: [
       "I asked the sales team to walk me through the slowest part of preparing a proposal. The numbers were already in a spreadsheet. Reps still had to copy them into documents and type them into HubSpot again.",
-      "I built a tool around the spreadsheet they knew. It generated the proposal, statement of work and services agreement, then updated the deal in HubSpot. Prep fell from an estimated 25–30 minutes to a measured median of 1.2 minutes. At that pace, I estimate the team saves 40–48 hours for every 100 proposals.",
-      "I adapted the tool for a second sales team. With pricing and proposal details recorded consistently in HubSpot, both teams had better data to study which deals moved forward and where to improve their sales process.",
+      "I built a tool around the spreadsheet they knew. It generated the proposal, statement of work and services agreement, then updated the deal in HubSpot. Prep fell from an estimated 25–30 minutes to a measured median of 1.2 minutes.",
+      "I adapted the tool for a second sales team. By year’s end, the tool had saved the team more than 50 hours. With pricing and proposal details recorded consistently in HubSpot, both teams had better data to study which deals moved forward and where to improve their sales process.",
     ],
     takeaway:
       "Before starting from scratch, I now ask who else has the same problem.",
@@ -121,15 +121,21 @@ export default function Anju() {
             })),
             { id: "process", label: "Changing how we shipped" },
             { id: "enablement", label: "Helping other people build" },
-            { id: "next", label: "Looking ahead ↗" },
+            { id: "next", label: "My goals for 2027 ↗" },
           ]}
         />
         <div className="chapters" id="intro">
           <p>
-            Over ten months as AI Product Owner, I worked on five projects
-            across sales, data operations, compliance and customer support.
-            Along the way, I started asking what it would take for those teams
-            to build tools of their own.
+            Over ten months as AI Product Owner, I worked on five{" "}
+            <strong>major</strong> projects across sales, data operations,
+            compliance and customer support.
+          </p>
+          <p>
+            Looking back on 2026, two moments stand out. The data operations
+            team took over a tool I’d built and could make changes without me.
+            Colleagues I’d helped get started with AI began coaching others. I’d
+            started the year asking where people lost time. By December, I was
+            just as interested in what they could do on their own.
           </p>
           {stories.map((s, i) => (
             <section id={s.id} key={s.id}>
@@ -175,26 +181,44 @@ export default function Anju() {
             </p>
           </section>
           <section id="next">
-            <div className="rubric">Looking ahead</div>
-            <h2>How much can a team of agents take on?</h2>
+            <div className="rubric">Looking ahead · 2027</div>
+            <h2>My goals for 2027</h2>
             <p>
-              I want to experiment with agent swarms that can divide up a larger
-              problem and work through it with minimal supervision. For a
-              support request, one agent could gather evidence, another could
-              draft a reply and a third could check it against the team’s best
-              examples.
+              In 2026, I learned how much a tool can improve when the people
+              using it have a hand in shaping it. In 2027, I want to take that
+              idea in three directions.
             </p>
+            <h3>Build software that learns from use</h3>
             <p>
-              The part I’m most curious about is the feedback loop. Can the
-              agents spot a weak answer, revise it and check it again on their
-              own? When they can’t resolve a gap, I want them to bring a
-              specific question back to a person.
+              I want to experiment with teams of AI agents that can follow a
+              problem from the first sign of friction through to a tested fix.
+              With access to the codebase, usage patterns and feedback, they
+              could spot recurring problems, build and review changes, then
+              check whether those changes helped. I want to see how much of that
+              cycle they can own within clear limits, and where human judgment
+              makes the biggest difference.
             </p>
+            <h3>Help more people direct their own agents</h3>
             <p>
-              I’d like to help more teams adapt those loops to their own work,
-              starting with tools I built for just one group. I’ll judge how far
-              to take the automation by the time people get back, the amount of
-              rework and how satisfied customers are with the result.
+              I’d like to take the kind of coaching I did at Anju a step
+              further. I want to help people turn their own expertise into
+              instructions and examples an agent can learn from. The real test
+              is whether a team can spot a poor result, adjust the way its
+              agents work and see the improvement without waiting on me.
+            </p>
+            <h3>Bring AI into the physical world</h3>
+            <p>
+              I want to explore how AI can help people notice things in the
+              physical world that are easy to miss. In a warehouse, for example,
+              shelf sensors could help a team spot a mismatch between what’s on
+              hand and what’s in the inventory system. In a workshop, a change
+              in the sound of a machine could prompt someone to check it before
+              it breaks down. I’d like to learn what makes a signal useful
+              enough for someone to act on.
+            </p>
+            <p className="lessonLine">
+              I’ll still start with the question I asked at Anju. What takes the
+              longest, and what would you do with that time back?
             </p>
             <Link href="/#projects">
               Explore my independent builds <ArrowUpRight size={20} />

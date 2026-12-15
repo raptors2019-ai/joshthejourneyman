@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useId, useState } from "react";
 import type { Experiment } from "@/lib/experiments";
 
 function MathDemo() {
@@ -89,61 +89,66 @@ const guides = {
     steps,
   },
   onboarding: {
-    label: "Try a starting prompt",
-    heading: "What’s on your desk today?",
+    label: "Coaching example · Claude Code",
+    heading: "From an idea to a change she can check",
     steps: [
       [
-        "Invoice",
-        "Sketch an invoice using sample data. Show me what my client sees, from the amount due to the payment link and receipt. Ask me what needs to change before we connect anything.",
+        "Describe",
+        "I want visitors to see my work in an order I’ve chosen. Right now the pieces move around when I reload the page. Show me what controls that order before changing anything.",
       ],
       [
-        "Website",
-        "Help me add a project to my portfolio. Keep the rest of the page intact. Show me the result on a phone and a laptop before publishing.",
+        "Show",
+        "Here’s my grid plan. Match the order in each tab, starting at the top left. Keep the existing links to the projects. If you can’t find an image, tell me which one.",
       ],
       [
-        "Social",
-        "Organize these ideas into a weekly plan. Point out which posts still need artwork or a caption. Leave everything in draft for me to review.",
+        "Check",
+        "Show me the homepage on a phone and a laptop. Refresh it twice to check that the order holds, then walk me through what changed before I merge it.",
       ],
     ],
   },
   tooling: {
-    label: "Example · One change, three roles",
-    heading: "Who does what?",
+    label: "An editing experiment",
+    heading: "Would you keep the pause?",
     steps: [
       [
-        "Plan",
-        "I set the goal and the test. Every résumé link should open a new email to the right address with the subject already filled in.",
+        "Watch",
+        "Imagine someone delivers a punchline. There’s a beat of silence, then their friend looks straight into the camera.",
       ],
       [
-        "Build",
-        "One agent finds the links, moves the contact details into a shared file and updates each page to use it.",
+        "Try a cut",
+        "Cut on the punchline and the next shot lands right on the beat. It feels fast, like the reel that inspired the edit.",
       ],
       [
         "Review",
-        "A second agent checks the rendered links on desktop and mobile. I review the changes and decide whether to merge.",
+        "A second opinion gives me another idea. Let the shot run just long enough to catch that look. Which version makes you laugh?",
       ],
     ],
   },
 };
 function Walkthrough({ kind }: { kind: keyof typeof guides }) {
   const { label, heading, steps } = guides[kind];
-  const [step, setStep] = useState(0);
+  const group = useId();
   return (
     <>
       <div className="demoLabel">{label}</div>
       <h3>{heading}</h3>
-      <div className="flow">
-        {steps.map(([name], i) => (
-          <button
-            key={name}
-            aria-pressed={i === step}
-            onClick={() => setStep(i)}
-          >
-            {i + 1}. {name}
-          </button>
+      <div className="flow" role="radiogroup" aria-label={heading}>
+        {steps.map(([name, description], i) => (
+          <div className="flowStep" key={name}>
+            <input
+              type="radio"
+              id={group + i}
+              name={group}
+              defaultChecked={i === 0}
+              aria-describedby={group + "text" + i}
+            />
+            <label htmlFor={group + i}>
+              {i + 1}. {name}
+            </label>
+            <p id={group + "text" + i}>{description}</p>
+          </div>
         ))}
       </div>
-      <p aria-live="polite">{steps[step][1]}</p>
     </>
   );
 }
