@@ -45,7 +45,7 @@ export default async function Portfolio({
                 )}
               </ul>
               {"href" in project && (
-                <a href={project.href}>View on GitHub ↗</a>
+                <a href={project.href}>View on GitHub <span aria-hidden="true">↗</span></a>
               )}
               <p>{project.stack.join(" · ")}</p>
             </div>
@@ -62,10 +62,10 @@ export default async function Portfolio({
         ))}
         <div id="reach">
           <h2>Get in touch</h2>
-          <a href={emailLink}>{email} ↗</a>
-          <a href="https://github.com/raptors2019-ai">GitHub ↗</a>
+          <a href={emailLink}>{email} <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/raptors2019-ai">GitHub <span aria-hidden="true">↗</span></a>
           <a href="https://www.linkedin.com/in/joshuasingarayer/">
-            LinkedIn ↗
+            LinkedIn <span aria-hidden="true">↗</span>
           </a>
         </div>
         <div className="versions">

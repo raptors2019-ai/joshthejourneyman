@@ -690,7 +690,7 @@ footer h2 {
     font-size: 18px;
   }
   .intro .eyebrow {
-    font-size: clamp(10px, 2.65vw, 13px);
+    font-size: clamp(11.5px, 3.2vw, 13px);
     gap: 7px;
     letter-spacing: 0.035em;
   }
@@ -771,7 +771,7 @@ footer h2 {
     font-size: 22vw;
   }
   .controls {
-    font-size: 10px;
+    font-size: 12px;
   }
   .controls button {
     padding: 9px;
@@ -799,8 +799,11 @@ body:has(.paperbar) {
   width: 89.2%;
   margin: auto;
   border-bottom: 1px solid;
-  padding: 24px 0;
+  padding: 12px 0;
   font-weight: 550;
+}
+.paperbar a {
+  padding: 12px 0;
 }
 .paperbar a:first-child {
   display: flex;
@@ -865,7 +868,6 @@ body:has(.paperbar) .reading [data-slot="card-content"] {
 @keyframes reading-entry {
   from {
     transform: translateY(10px);
-    opacity: 0.55;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -917,4 +919,41 @@ body:has(.paperbar) .reading [data-slot="card-content"] {
 }
 .essay:hover .experimentArt img {
   transform: scale(1.045);
+}
+
+/* Keyboard and assistive technology support, shared by every page. */
+.skipLink {
+  position: fixed;
+  z-index: 50;
+  top: 12px;
+  left: 12px;
+  padding: 12px 18px;
+  border-radius: 4px;
+  background: #1b1b18;
+  color: #fff;
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+.skipLink:focus {
+  transform: none;
+}
+:is(a, button, input, select, textarea, summary):focus-visible {
+  outline: 3px solid #1f66d1;
+  outline-offset: 3px;
+}
+main h1:focus {
+  outline: none;
+}
+/* Backgrounds disappear in high contrast mode, so outline what’s selected. */
+@media (forced-colors: active) {
+  :is([aria-pressed="true"], [aria-checked="true"]) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+  .gameGrid,
+  .gameEval,
+  .gameLegend i,
+  .studioStage {
+    forced-color-adjust: none;
+  }
 }

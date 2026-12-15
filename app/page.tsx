@@ -134,12 +134,12 @@ export default async function Home() {
           forward deployed roles where I can work directly with users.
         </p>
         <div className="contactActions">
-          <a href={emailLink}>Email Josh ↗</a>
+          <a href={emailLink}>Email Josh <span aria-hidden="true">↗</span></a>
           <a href="https://www.linkedin.com/in/joshuasingarayer/">
-            LinkedIn ↗
+            LinkedIn <span aria-hidden="true">↗</span>
           </a>
-          <a href="https://github.com/raptors2019-ai">GitHub ↗</a>
-          <a href={resumeLink}>Request résumé ↗</a>
+          <a href="https://github.com/raptors2019-ai">GitHub <span aria-hidden="true">↗</span></a>
+          <a href={resumeLink}>Request résumé <span aria-hidden="true">↗</span></a>
         </div>
         <div className="colophon caption">
           <span>© 2026 Josh Singarayer</span>

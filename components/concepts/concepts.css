@@ -65,7 +65,7 @@ body:has(.concept) > :is(.mast, footer) {
 .concept summary span,
 .versions,
 .concept sup {
-  font: 500 clamp(11px, 0.9vw, 16px) / 1.5 var(--font-geist-mono);
+  font: 500 clamp(12px, 0.9vw, 16px) / 1.5 var(--font-geist-mono);
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
@@ -365,7 +365,6 @@ body:has(.concept) > :is(.mast, footer) {
     margin: 16px 0;
   }
   .caption {
-    font-size: 10px;
     letter-spacing: 0.025em;
   }
   .signal-copy {
@@ -402,4 +401,8 @@ body:has(.concept) > :is(.mast, footer) {
   .signal .index details {
     padding-inline: 12px;
   }
+}
+.signal nav a,
+.versions a {
+  padding-block: 10px;
 }

@@ -12,7 +12,7 @@
   padding: 5vw 0;
 }
 .recap .rubric {
-  font: 500 clamp(11px, 1vw, 16px) / 1.5 var(--font-geist-mono);
+  font: 500 clamp(12px, 1vw, 16px) / 1.5 var(--font-geist-mono);
   letter-spacing: 0.065em;
   text-transform: uppercase;
 }
@@ -75,7 +75,7 @@
   position: sticky;
   top: 55px;
   display: grid;
-  gap: 14px;
+  gap: 10px;
   font-size: clamp(14px, 1.2vw, 20px);
 }
 .recap section .rubric,
@@ -146,9 +146,6 @@
   .storyGrid aside {
     display: none;
   }
-  .recap .rubric {
-    font-size: 10px;
-  }
   .chapters section {
     padding-top: 36px;
     margin-top: 44px;
@@ -156,6 +153,7 @@
 }
 .storyGrid aside a {
   position: relative;
+  padding: 2px 0;
   transition:
     transform 0.24s ease-out,
     color 0.2s;
@@ -182,4 +180,7 @@
   .storyGrid aside {
     position: static;
   }
+}
+.recap .byline a {
+  padding-block: 4px;
 }

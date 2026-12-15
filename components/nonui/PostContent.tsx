@@ -71,7 +71,7 @@ export default function PostContent({
         {experiment && <ExperimentArt experiment={experiment} large />}
       </header>
       <div className="journalBody">
-        <aside>
+        <aside aria-label="In this article">
           <div className="journalMeta">In this article</div>
           {habitsUpdate && (
             <>
@@ -87,8 +87,8 @@ export default function PostContent({
                 </a>
               ),
           )}
-          {experiment && <a href="#example">Interactive example ↗</a>}
-          {video && <a href="#demo">Video demo ↗</a>}
+          {experiment && <a href="#example">Interactive example <span aria-hidden="true">↗</span></a>}
+          {video && <a href="#demo">Video demo <span aria-hidden="true">↗</span></a>}
           {post.techStack?.length ? (
             <details>
               <summary>Tools used</summary>
@@ -148,7 +148,7 @@ export default function PostContent({
                       ? "Saph’s homepage opens with a handful of featured projects."
                       : "The grid she planned, live on her site. Each piece stays where she put it."}{" "}
                     <a href="https://www.sapherapeters.com/">
-                      Visit Saphera Peters’ portfolio ↗
+                      Visit Saphera Peters’ portfolio <span aria-hidden="true">↗</span>
                     </a>
                   </figcaption>
                 </figure>
@@ -173,7 +173,7 @@ export default function PostContent({
                   <figcaption className="journalMeta">
                     Project demo ·{" "}
                     <a href={"https://youtu.be/" + video}>
-                      Watch on YouTube ↗
+                      Watch on YouTube <span aria-hidden="true">↗</span>
                     </a>
                   </figcaption>
                 </figure>
@@ -215,7 +215,7 @@ export default function PostContent({
           ) : null}
           {next && (
             <Link className="nextEssay" href={"/posts/" + next.slug}>
-              <span className="journalMeta">Next article ↗</span>
+              <span className="journalMeta">Next article <span aria-hidden="true">↗</span></span>
               {experimentFor(next.slug)?.title ?? next.title}
             </Link>
           )}

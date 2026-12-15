@@ -121,7 +121,7 @@ export default function Anju() {
             })),
             { id: "process", label: "Changing how we shipped" },
             { id: "enablement", label: "Helping other people build" },
-            { id: "next", label: "My goals for 2027 ↗" },
+            { id: "next", label: "My goals for 2027" },
           ]}
         />
         <div className="chapters" id="intro">

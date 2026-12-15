@@ -59,7 +59,7 @@ export default function Stage({ paper }: { paper: boolean }) {
   return (
     <div className={paused ? "stage stopped" : "stage"} ref={stage}>
       {!paper && <Waves paused={paused} shape={shape} />}
-      <nav>
+      <nav aria-label="Main">
         <a
           href="#top"
           className="wordmark"
@@ -98,16 +98,16 @@ export default function Stage({ paper }: { paper: boolean }) {
                 <em>Singarayer</em>
               </h1>
               <p>
-                I build software with AI and teach teams how to use it. I’m
-                the AI Product Owner at Anju Software, where I’ve shipped 5+
-                tools in my first ten months.
+                I build software with AI and teach teams how to use it. I’m the
+                AI Product Owner at Anju Software, where I’ve shipped 5+ tools
+                in my first ten months.
               </p>
               <div className="launch">
                 <a className="jump" href="#work">
                   <ArrowDown /> My 2026 at Anju
                 </a>
                 <a href="https://www.linkedin.com/in/joshuasingarayer/">
-                  LinkedIn ↗
+                  LinkedIn <span aria-hidden="true">↗</span>
                 </a>
               </div>
             </div>
@@ -124,7 +124,9 @@ export default function Stage({ paper }: { paper: boolean }) {
             </div>
           </div>
           <div className="colophon caption">
-            <a href={resumeLink}>Request résumé ↗</a>
+            <a href={resumeLink}>
+              Request résumé <span aria-hidden="true">↗</span>
+            </a>
             {pause}
           </div>
         </>
@@ -147,7 +149,9 @@ export default function Stage({ paper }: { paper: boolean }) {
             >
               <AudioLines size={18} />{" "}
               {["01 / Tide", "02 / Pulse", "03 / Orbit"][shape]}{" "}
-              <span>Change pattern ↗</span>
+              <span>
+                Change pattern <span aria-hidden="true">↗</span>
+              </span>
             </button>
             {pause}
           </div>

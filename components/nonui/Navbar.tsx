@@ -12,14 +12,18 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   if (path === "/anju" || path === "/about" || path.startsWith("/posts/"))
     return (
-      <header className="paperbar">
-        <Link href="/">
-          <Image src="/mark.svg" alt="" width={32} height={32} />
-          Josh Singarayer
-        </Link>
-        <Link href="/#work">Work</Link>
-        <Link href="/#writing">Writing</Link>
-        <Link href="/#reach">Contact ↗</Link>
+      <header>
+        <nav className="paperbar" aria-label="Main">
+          <Link href="/">
+            <Image src="/mark.svg" alt="" width={32} height={32} />
+            Josh Singarayer
+          </Link>
+          <Link href="/#work">Work</Link>
+          <Link href="/#writing">Writing</Link>
+          <Link href="/#reach">
+            Contact <span aria-hidden="true">↗</span>
+          </Link>
+        </nav>
       </header>
     );
   return (
@@ -56,7 +60,11 @@ export default function Navbar() {
         >
           {open ? <X /> : <Menu />}
         </button>
-        <nav className={open ? "expanded" : ""} onClick={() => setOpen(false)}>
+        <nav
+          aria-label="Main"
+          className={open ? "expanded" : ""}
+          onClick={() => setOpen(false)}
+        >
           <Link href={home ? "/journeyman#work" : "/#work"}>Work</Link>
           <Link href={home ? "/journeyman#writing" : "/#writing"}>Writing</Link>
           <Link href="/about">About</Link>

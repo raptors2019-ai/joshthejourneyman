@@ -65,15 +65,21 @@ export default function AnalyticsPage() {
       <div className="min-h-screen bg-gradient-to-br from-slate-900 to-slate-800 flex items-center justify-center p-4">
         <Card className="w-full max-w-md">
           <CardHeader>
-            <CardTitle className="text-center">Analytics Dashboard</CardTitle>
+            <CardTitle className="text-center">
+              <h1>Analytics Dashboard</h1>
+            </CardTitle>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleLogin} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium mb-2">
+                <label
+                  htmlFor="analytics-password"
+                  className="block text-sm font-medium mb-2"
+                >
                   Password
                 </label>
                 <Input
+                  id="analytics-password"
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}

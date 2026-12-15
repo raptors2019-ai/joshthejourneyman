@@ -69,8 +69,7 @@ export default function Valley() {
       <div className="controls">
         <button
           onClick={() => setSound(!sound)}
-          aria-pressed={sound}
-          aria-label="Ambient music"
+          aria-label={`Sound ${sound ? "on" : "off"}, ambient music`}
         >
           {sound ? <Volume2 /> : <VolumeX />} Sound {sound ? "on" : "off"}
         </button>
