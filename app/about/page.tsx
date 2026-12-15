@@ -91,9 +91,9 @@ export default function AboutPage() {
             </p>
           </div>
           <div>
-            <p className="font-semibold text-lg text-blue-700 mb-2">MyIslamRAG: Solving Hallucinations with Architecture</p>
+            <p className="font-semibold text-lg text-blue-700 mb-2">Hadith search: Show me where it came from</p>
             <p className="text-lg">
-              A friend needed a tool to find Islamic guidance with zero hallucinations. This led me to Retrieval-Augmented Generation (RAG)—a technique that grounds LLMs in verified data. I built a full-stack pipeline: scrape Hadith data, embed with OpenAI, store in a vector database, and feed retrieved results to the LLM with strict prompts. My first hypothesis (direct embeddings work) failed—query accuracy was 60%. But transforming queries with an LLM before searching boosted accuracy by 40%. <span className="italic">Key lesson: Data architecture and prompt engineering matter more than raw model power.</span>
+              A friend wanted to search hadiths and trace every answer back to its source. I built an assistant that looks up the passages first, then writes its answer from what it found. Each hadith is stored whole with its reference attached, so anyone can check it. <span className="italic">What I took from it: getting the right source in front of the model matters more than which model you pick.</span>
             </p>
           </div>
         </div>
