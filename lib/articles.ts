@@ -13,12 +13,13 @@ export interface Article {
   videoUrl?: string;
 }
 
-// Keep new essays in source control alongside their interactive examples.
+// Articles live in source control alongside their interactive examples.
 const essays = [
   "claude-for-a-creative-business",
   "t3-code",
   "ai-math-tutor-adaptive-learning",
   "building-a-reliable-islamic-ai-how-rag-solves-llm-hallucinations-with-hadith-data",
+  "ai-chess-tutor",
 ] as const;
 export const localArticle = cache(
   async (slug: string): Promise<Article | undefined> => {
@@ -40,30 +41,11 @@ export const localArticle = cache(
   },
 );
 
+// Posts that only exist in Sanity.
 async function archive(): Promise<Article[]> {
-  if (client) {
-    return client.fetch(
-      '*[_type == "post" && defined(slug.current)] | order(featured desc) {title, "slug": slug.current, summary}',
-    );
-  }
-  return Promise.all(
-    ["ChessTutor"].map(async (file) => {
-      const source = await readFile(
-        path.join(process.cwd(), "sanityarticles", file + ".md"),
-        "utf8",
-      );
-      const [title, slug, summary] = source
-        .split("\n")
-        .map((line) => line.slice(line.indexOf(":") + 1).trim());
-      const markdown = source
-        .split("Description:")
-        .slice(1)
-        .join("Description:")
-        .trim()
-        .replace(/^(?!#)([A-Z][^\n.!?]{1,95}[^\n.!?:])$/gm, "## $1")
-        .replace(/^✓ /gm, "- ");
-      return { title, slug, summary, markdown };
-    }),
+  if (!client) return [];
+  return client.fetch(
+    '*[_type == "post" && defined(slug.current)] | order(featured desc) {title, "slug": slug.current, summary}',
   );
 }
 
