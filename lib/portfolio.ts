@@ -98,11 +98,11 @@ export interface FeaturedProject {
 export const featuredProjects: FeaturedProject[] = [
   {
     name: "Studio: automated event video editing",
-    tagline: "Grok directs, Claude edits, ChatGPT reviews",
+    tagline: "Claude plans, Codex edits, Grok reviews",
     description:
       "A local app that turns hundreds of event photos and clips into edited highlight videos. Start from a prompt, pin notes on the frame or chat, and the models produce new cuts to compare before rendering. Proven on a 900-item trip recap; next up is automating wedding video edits.",
     points: [
-      "Three models with distinct jobs: creative direction, edit planning, and review of every version",
+      "Three models with distinct jobs: planning the edit, making the cut, and reviewing it",
       "Media pipeline that dedupes 1,125 trip photos and videos down to 900 and catalogues them for about $9",
       "Remotion previews in the browser and renders the final 1080×1920 MP4",
     ],

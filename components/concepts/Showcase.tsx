@@ -1,5 +1,6 @@
 "use client";
-import { NewsletterPuzzle, StudioFlow } from "./ProjectDemos";
+import { NewsletterPuzzle } from "./ProjectDemos";
+import { StudioFlow } from "./StudioFlow";
 import Image from "next/image";
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
@@ -21,7 +22,7 @@ const projects = [
     label: "Multi-agent video editing",
     dates: "Nov–Dec 2026",
     title: "From camera roll to first cut",
-    body: "I built Studio to turn my New York footage into a recap. Then I connected it to a team of AI agents and added a Premiere handoff so Saph could finish edits in her own style.",
+    body: "I built Studio to turn a full camera roll into something I’d actually watch again. Claude, Codex and Grok each take a part of the edit. Then a Premiere handoff lets Saph finish it in her own style.",
     image: "",
     alt: "",
     href: "/posts/t3-code",
