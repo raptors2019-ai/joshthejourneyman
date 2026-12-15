@@ -1,6 +1,23 @@
 // Approximate project windows from the first and last activity of the original
 // repos (chesstutor, myislamrag + myislamragv2, math-tutor + math-tutor-2).
 // These are deliberately separate from CMS publication dates.
+export interface Experiment {
+  kind: "onboarding" | "tooling" | "chess" | "math" | "retrieval";
+  dates: string;
+  title: string;
+  intro: string;
+  color: string;
+  position: string;
+  art?: string;
+  /** Which section the interactive example follows. Defaults to the first. */
+  demoAfter?: number;
+  /** For articles in writing/. Sanity posts bring their own. */
+  tools?: string[];
+  video?: string;
+  /** Link preview image. */
+  cover?: string;
+}
+
 export const experiments = {
   "claude-for-a-creative-business": {
     kind: "onboarding",
@@ -39,6 +56,10 @@ export const experiments = {
       "When should a student move to the next lesson? I built a tutor that uses ten answers to decide what to practice next.",
     color: "#1457a1",
     position: "center",
+    demoAfter: 2,
+    tools: ["Next.js", "TypeScript", "Supabase", "Prisma", "Clerk", "OpenAI"],
+    cover:
+      "https://cdn.sanity.io/images/nwquiegj/production/d0d413df185426fe35556e56a350b52787d84bf0-1024x1024.png",
   },
   "building-a-reliable-islamic-ai-how-rag-solves-llm-hallucinations-with-hadith-data":
     {
@@ -50,8 +71,7 @@ export const experiments = {
       color: "#17634d",
       position: "right",
     },
-} as const;
-export type Experiment = (typeof experiments)[keyof typeof experiments];
+} satisfies Record<string, Experiment>;
 export function experimentFor(slug: string): Experiment | undefined {
   return Object.prototype.hasOwnProperty.call(experiments, slug)
     ? experiments[slug as keyof typeof experiments]

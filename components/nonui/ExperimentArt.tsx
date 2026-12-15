@@ -11,7 +11,7 @@ export function ExperimentArt({
   return (
     <span className="experimentArt" aria-hidden="true">
       <Image
-        src={"art" in experiment ? experiment.art : "/experiments.png"}
+        src={experiment.art ?? "/experiments.png"}
         fill
         alt=""
         priority={large}
