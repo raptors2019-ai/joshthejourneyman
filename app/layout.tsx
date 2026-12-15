@@ -6,6 +6,7 @@ import "@fontsource/ibm-plex-mono/latin-500.css";
 import "./globals.css";
 
 import Navbar from "@/components/nonui/Navbar";
+import SkipLink from "@/components/nonui/SkipLink";
 import Footer from "@/components/nonui/Footer";
 import { AnalyticsProvider } from "@/components/nonui/AnalyticsProvider";
 
@@ -26,8 +27,9 @@ export const metadata: Metadata = {
   },
   manifest: "/site.webmanifest",
   icons: {
-    icon: { url: "/mark.svg", type: "image/svg+xml", sizes: "any" },
-    apple: "/apple-touch-icon.png",
+    // Versioned so browsers drop the icon they cached from the old site.
+    icon: { url: "/mark.svg?v=js", type: "image/svg+xml", sizes: "any" },
+    apple: "/apple-touch-icon.png?v=js",
   },
 };
 
@@ -40,8 +42,9 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body id="top">
         <AnalyticsProvider>
+          <SkipLink />
           <Navbar />
-          <main>{children}</main>
+          <main id="main">{children}</main>
           <Footer />
         </AnalyticsProvider>
       </body>

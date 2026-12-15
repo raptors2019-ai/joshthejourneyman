@@ -171,17 +171,6 @@
   font-weight: 650;
   border-bottom: 1px solid;
 }
-.proof {
-  background: #e3dfd4;
-  padding: 3.3vw;
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1.52;
-}
-.proof img {
-  width: 100%;
-  box-shadow: 0 12px 30px #27211a26;
-}
 .publication .essay {
   justify-content: flex-start;
   padding: 3vw 0;
@@ -207,7 +196,11 @@
   margin: 3vw 0 6vw;
 }
 .publication #reach .colophon a {
+  display: inline-flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
   font: inherit;
+  white-space: nowrap;
   margin: 0;
 }
 @keyframes ink {
@@ -281,9 +274,6 @@
   .feature h3 {
     margin: 16px 0;
   }
-  .proof {
-    padding: 5vw;
-  }
   .publication .essay {
     padding: 26px 0;
     align-items: flex-start;
@@ -292,6 +282,9 @@
     width: 22px;
   }
   .publication #reach .contactActions {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: 12px 36px;
     margin: 32px 0;
   }
   .publication nav {
@@ -334,15 +327,6 @@
 .publication:has(.stopped) :is(.feature, .spread h1, .spread p, .launch) {
   animation: none;
 }
-.publication .feature .proof {
-  overflow: hidden;
-}
-.publication .proof img {
-  animation: settle 0.42s ease-out;
-}
-.publication:has(.stopped) .proof img {
-  animation: none;
-}
 .publication .essay svg,
 .publication .readRecap svg,
 .publication .feature a svg,
@@ -375,7 +359,7 @@
   )::after {
   content: "";
   position: absolute;
-  inset: auto 0 -3px;
+  inset: auto 0 9px;
   height: 1px;
   background: currentColor;
   transform: scaleX(0);
@@ -453,17 +437,17 @@
   container-type: inline-size;
   min-width: 0;
 }
-.projectDemo button:focus-visible {
-  outline: 3px solid #4286ee;
-  outline-offset: 2px;
+.studioPanel button:focus-visible {
+  outline-color: #ffcb76;
 }
-.projectDemo h4 {
+.projectDemo .demoTitle {
   font: 400 clamp(26px, 5.6cqw, 52px) / 1 var(--display);
   letter-spacing: -0.04em;
   margin: 0 0 0.35em;
 }
 .puzzlePanel,
-.studioPanel {
+.studioPanel,
+.guidePanel {
   font-size: clamp(15px, 2.3cqw, 21px);
   line-height: 1.42;
 }
@@ -476,7 +460,27 @@
   color: #172c24;
   padding: 5%;
 }
+.gameBoard {
+  display: flex;
+  gap: 8px;
+}
+/* The engine’s view: more white means White is doing better. */
+.gameEval {
+  width: max(8px, 1.4cqw);
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  background: #17251f;
+  outline: 1px solid #16282040;
+}
+.gameEval i {
+  width: 100%;
+  background: #fffdf2;
+  transition: height 0.6s ease-out;
+}
 .gameGrid {
+  position: relative;
+  flex: 1;
   display: grid;
   grid-template-columns: repeat(8, 1fr);
   box-shadow: 0 10px 24px #10241926;
@@ -506,11 +510,62 @@
   background: #ffca59;
   color: #17251f;
 }
-.gameGrid svg {
-  width: 91%;
+.gamePiece {
   position: absolute;
-  inset: 4.5%;
+  width: 12.5%;
+  padding: 0.5%;
   filter: drop-shadow(0 1px 0 #fff6);
+  transition:
+    left 0.45s cubic-bezier(0.3, 0.75, 0.25, 1),
+    top 0.45s cubic-bezier(0.3, 0.75, 0.25, 1),
+    opacity 0.2s 0.25s;
+}
+.gameArrows {
+  position: absolute;
+  inset: 0;
+}
+.gameArrow {
+  stroke: #17251f;
+  stroke-width: 0.035;
+  stroke-linejoin: round;
+  opacity: 0.88;
+  animation: game-arrow 0.35s 0.45s ease-out backwards;
+}
+@keyframes game-arrow {
+  from {
+    opacity: 0;
+    transform: scaleX(0.15);
+  }
+}
+.gameLegend {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 4px 14px;
+  min-height: 3.2em;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(13px, 1.75cqw, 16px);
+  line-height: 1.4;
+}
+.gameLegend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.gameLegend i {
+  width: 11px;
+  height: 11px;
+  border: 1px solid #17251f;
+  border-radius: 50%;
+}
+.gameNotes .gameScore {
+  margin: 0;
+  font-size: clamp(13px, 1.9cqw, 17px);
+}
+.gameText {
+  min-height: 8.6em;
 }
 .gameGrid small,
 .gameGrid b {
@@ -518,6 +573,7 @@
   font: 600 clamp(7px, 1.12cqw, 12px) / 1 monospace;
 }
 .gameGrid small {
+  color: inherit;
   left: 2%;
   top: 2%;
 }
@@ -525,21 +581,16 @@
   right: 2%;
   bottom: 2%;
 }
-.gameNotes strong,
-.studioBar,
-.studioNext {
-  font: 500 clamp(11px, 1.8cqw, 17px) / 1.4 var(--font-geist-mono);
+.demoBar,
+.demoNext {
+  font: 500 clamp(12px, 1.8cqw, 17px) / 1.4 var(--font-geist-mono);
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
-.gameNotes strong {
-  display: block;
-  margin-bottom: 1em;
-}
 .gameChoices,
 .gameNav,
-.studioBar,
-.studioNext {
+.demoBar,
+.demoNext {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -551,8 +602,15 @@
   border: 1px solid #1a392c;
   border-radius: 4px;
   flex: 1;
-  padding: 9px;
+  display: block;
+  padding: 8px 10px;
   font-weight: 600;
+  text-align: left;
+}
+.gameChoices small {
+  display: block;
+  color: inherit;
+  font: 500 max(12px, 0.72em) / 1.4 var(--font-geist-sans);
 }
 .gameChoices button:hover,
 .gameChoices button[aria-pressed="true"] {
@@ -567,7 +625,11 @@
   gap: 0;
 }
 .gameNav button,
-.studioBar button {
+.demoBar button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
   padding: 8px;
 }
 .gameNav button:disabled {
@@ -575,17 +637,21 @@
   cursor: default;
 }
 .gameNav svg,
-.studioBar svg,
-.studioNext svg {
+.demoBar svg,
+.demoNext svg {
   width: 19px;
   height: 19px;
 }
 .studioPanel {
+  --chip: #392e50;
+  --chip-ink: #d5c5ff;
+  --on: #ffcb76;
+  --on-ink: #241a30;
   background: #1e1929;
   color: #fff6e9;
   padding: 2% 5% 4%;
 }
-.studioBar {
+.demoBar {
   justify-content: space-between;
   margin-bottom: 1%;
 }
@@ -800,12 +866,12 @@
 .publication:has(.stopped) .studioHead {
   animation-play-state: paused;
 }
-.studioSteps {
+.demoSteps {
   display: flex;
   margin: 5% 0;
   position: relative;
 }
-.studioSteps:before {
+.demoSteps:before {
   content: "";
   position: absolute;
   top: clamp(19px, 4cqw, 40px);
@@ -813,58 +879,331 @@
   right: 8%;
   border-top: 2px dashed #bcaade75;
 }
-.studioSteps button {
+.demoSteps button {
   width: 16.667%;
   display: grid;
   justify-items: center;
   gap: 8px;
   position: relative;
   font-weight: 550;
-  font-size: clamp(11px, 2.15cqw, 20px);
+  font-size: clamp(12px, 2.15cqw, 20px);
 }
-.studioSteps svg {
-  background: #392e50;
-  color: #d5c5ff;
+.demoSteps svg {
+  background: var(--chip);
+  color: var(--chip-ink);
   width: clamp(38px, 8cqw, 80px);
   height: auto;
   padding: 7%;
   border-radius: 50%;
   transition: transform 0.25s;
 }
-.studioSteps button:hover svg {
+.demoSteps button:hover svg {
   transform: translateY(-3px);
 }
-.studioSteps button[aria-pressed="true"] svg {
-  background: #ffcb76;
-  color: #241a30;
+.demoSteps button[aria-pressed="true"] svg {
+  background: var(--on);
+  color: var(--on-ink);
 }
-.studioSteps button[aria-pressed="true"] {
-  color: #ffcb76;
+.demoSteps button[aria-pressed="true"] {
+  color: var(--on);
 }
-.studioNotes {
+.demoNotes {
   min-height: 7.3em;
   color: #dfd8eb;
 }
-.studioNotes h4 {
+.demoNotes .demoTitle {
   color: white;
   font-size: clamp(24px, 4.6cqw, 44px);
 }
-.studioNext {
+.demoNext {
   margin-left: auto;
+  min-height: 44px;
   padding: 10px 0;
-  color: #ffcb76;
+  color: var(--on);
+}
+.guidePanel {
+  background: #f1d8ca;
+  color: #2d2a24;
+  padding: 2% 5% 4%;
+  --chip: #fffaf4;
+  --chip-ink: #8f3d20;
+  --on: #8f3d20;
+  --on-ink: #fffaf4;
+}
+.guidePanel .demoNotes,
+.guidePanel .demoNotes .demoTitle {
+  color: inherit;
+}
+.guideStage {
+  display: grid;
+  grid-template-columns: 1fr 1.12fr;
+  gap: 2.4%;
+  height: max(310px, 44cqw);
+  font-size: clamp(13px, 2.1cqw, 18px);
+  line-height: 1.4;
+}
+.guideStage p,
+.guideStage ul {
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  font-size: inherit;
+  line-height: inherit;
+  list-style: none;
+}
+.guideTerminal,
+.guideWindow {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 8px 22px #5a2c1826;
+}
+.guideTerminal {
+  background: #2d2a24;
+  color: #f0e9de;
+  font-family: var(--font-geist-mono);
+}
+.guideWindow {
+  background: #fffdf9;
+}
+.guideTitle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.6em 1em;
+  border-bottom: 1px solid #8883;
+  font: 500 clamp(12px, 1.7cqw, 14px) / 1.4 var(--font-geist-mono);
+}
+.guideTitle i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ff5f56;
+}
+.guideTitle i:nth-child(2) {
+  background: #ffbd2e;
+}
+.guideTitle i:nth-child(3) {
+  background: #27ca40;
+  margin-right: 6px;
+}
+.guideLines {
+  display: grid;
+  gap: 0.75em;
+  padding: 1em;
+}
+.guideLines p {
+  display: grid;
+  grid-template-columns: 1em 1fr;
+  gap: 0.4em;
+  animation: guide-in 0.3s ease-out backwards;
+}
+.guideLines p b {
+  color: #e89a7d;
+}
+.guideLines p:nth-child(2) {
+  animation-delay: 1.3s;
+}
+.guideLines p:nth-child(3) {
+  animation-delay: 2s;
+}
+.guideLines p:nth-child(4) {
+  animation-delay: 2.7s;
+}
+.guideLines .typed span {
+  animation: guide-type 1s 0.15s steps(24) backwards;
+}
+@keyframes guide-type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes guide-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.guideSheet,
+.guideApp {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7em;
+  padding: 1em;
+}
+.guideStage strong {
+  font-size: 1.15em;
+  line-height: 1.25;
+}
+.guideList {
+  display: grid;
+  gap: 0.55em;
+}
+.guideList li {
+  position: relative;
+  padding-left: 1.6em;
+  animation: guide-in 0.35s 1.4s ease-out backwards;
+}
+.guideList li:nth-child(2) {
+  animation-delay: 1.9s;
+}
+.guideList li:nth-child(3) {
+  animation-delay: 2.4s;
+}
+.guideList li:nth-child(4) {
+  animation-delay: 2.9s;
+}
+.guideList li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.25em;
+  width: 0.9em;
+  height: 0.9em;
+  border: 1.5px solid #8f3d20;
+  border-radius: 3px;
+}
+.guideList.numbered {
+  counter-reset: plan;
+}
+.guideList.numbered li::before {
+  counter-increment: plan;
+  content: counter(plan) ".";
+  top: 0;
+  border: 0;
+  color: #8f3d20;
+  font-weight: 650;
+}
+.guideList svg {
+  position: absolute;
+  left: 0;
+  top: 0.15em;
+  width: 1.1em;
+  height: 1.1em;
+  stroke-width: 3;
+}
+.guideApp .guideList li::before {
+  display: none;
+}
+.guideAnswers {
+  display: grid;
+  gap: 8px;
+}
+.guidePanel :is(.demoSteps button, .demoNext),
+.studioPanel :is(.demoSteps button, .demoNext) {
+  border: 0;
+}
+.guideAnswers button,
+.guidePanel .guideDelete {
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.4em 0.8em;
+  border: 1.5px solid #8f3d20;
+  border-radius: 6px;
+  font-weight: 600;
+}
+.guideAnswers button[aria-pressed="true"] {
+  background: #8f3d20;
+  color: #fffaf4;
+}
+.guideSheet p b {
+  display: block;
+  color: #8f3d20;
+}
+.guideApp {
+  gap: 0.3em;
+  background: #fffdf9;
+  transition:
+    background 0.5s,
+    color 0.5s;
+}
+.guideApp.dark {
+  background: #211d2c;
+  color: #f7f1e8;
+}
+.guideApp > * {
+  animation: guide-in 0.4s 0.3s ease-out backwards;
+}
+.guideApp > :nth-child(2) {
+  animation-delay: 1.4s;
+}
+.guideApp > :nth-child(3) {
+  animation-delay: 2.1s;
+}
+.guideApp > :nth-child(4) {
+  animation-delay: 2.8s;
+}
+.guideApp .guideList {
+  margin-top: 0.5em;
+}
+.guidePanel .guideSwitch {
+  justify-content: space-between;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid #8885;
+  border-radius: 0;
+  width: 100%;
+  min-height: 44px;
+  text-align: left;
+}
+.guideSwitch i {
+  width: 42px;
+  height: 24px;
+  flex: none;
+  padding: 2px;
+  border: 1.5px solid;
+  border-radius: 20px;
+  transition: background 0.3s;
+}
+.guideSwitch i::before {
+  content: "";
+  display: block;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: currentColor;
+  transition: transform 0.3s;
+}
+.guideSwitch[aria-checked="true"] i {
+  background: #8f3d20;
+}
+.guideSwitch[aria-checked="true"] i::before {
+  background: #fffaf4;
+  transform: translateX(18px);
+}
+.guidePanel .guideDelete {
+  margin-top: 0.5em;
+  border-color: currentColor;
+}
+.guidePanel .demoSteps button {
+  width: 20%;
+}
+.guidePanel .demoSteps:before {
+  border-color: #8f3d2070;
 }
 @container (max-width:560px) {
   .puzzlePanel {
     grid-template-columns: 1fr;
     gap: 16px;
   }
-  .gameGrid {
-    width: min(100%, 320px);
+  .gameTable {
+    width: min(100%, 400px);
     margin: auto;
   }
-  .gameNotes strong {
-    margin-bottom: 6px;
+  .gameNotes .demoBar {
+    margin-bottom: 0;
+  }
+  .gameText {
+    min-height: 7.2em;
+  }
+  .gameLegend {
+    min-height: 5em;
   }
   .gameChoices,
   .gameNav {
@@ -879,25 +1218,41 @@
   .studioNote b {
     margin-bottom: 0.4em;
   }
-  .studioSteps {
+  .demoSteps {
     flex-wrap: wrap;
     row-gap: 16px;
   }
-  .studioSteps:before {
+  .demoSteps:before {
     display: none;
   }
-  .studioSteps button {
+  .demoSteps button {
     width: 33.333%;
     font-size: 13px;
   }
-  .studioNotes {
+  .demoNotes {
     min-height: 10em;
   }
-}
-@media (prefers-reduced-motion: reduce) {
-  .studioStage,
-  .studioStage * {
-    animation: none !important;
-    transition: none !important;
+  .guideStage {
+    grid-template-columns: 1fr;
+    grid-template-rows: 192px 290px;
+    gap: 10px;
+    height: auto;
+    font-size: 14px;
   }
+  .guidePanel .demoSteps button {
+    padding: 8px 0;
+    font-size: 12px;
+  }
+  .guidePanel .demoSteps {
+    margin-inline: -8px;
+  }
+  .guidePanel .demoNotes {
+    min-height: 8em;
+  }
+}
+
+/* Comfortable touch targets without moving the text. */
+.publication :is(.stage nav a, .launch a, .contactActions a, .colophon a) {
+  padding-block: 12px;
+  margin-block: -6px;
 }

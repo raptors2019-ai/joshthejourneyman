@@ -45,7 +45,7 @@ export default function AboutPage() {
         </h2>
         <div className="space-y-6 text-gray-600">
           <div>
-            <p className="font-semibold text-lg text-blue-700 mb-2">Drop your own solution when the evidence says so</p>
+            <h3 className="font-semibold text-lg text-blue-700 mb-2">Drop your own solution when the evidence says so</h3>
             <p className="text-lg">
               I spent months on a research console for support reps. A
               116-ticket head-to-head showed the vendor&apos;s built-in assistant
@@ -55,7 +55,7 @@ export default function AboutPage() {
             </p>
           </div>
           <div>
-            <p className="font-semibold text-lg text-blue-700 mb-2">Know when not to automate</p>
+            <h3 className="font-semibold text-lg text-blue-700 mb-2">Know when not to automate</h3>
             <p className="text-lg">
               Stakeholders asked whether confident suggestions could be approved
               automatically. Backtests never reached 95% precision, so the tool
@@ -65,7 +65,7 @@ export default function AboutPage() {
             </p>
           </div>
           <div>
-            <p className="font-semibold text-lg text-blue-700 mb-2">Build on the seam</p>
+            <h3 className="font-semibold text-lg text-blue-700 mb-2">Build on the seam</h3>
             <p className="text-lg">
               Instead of replacing a legacy data pipeline, I read its source,
               found exactly how it stored decisions, and built the new tool on
@@ -85,13 +85,13 @@ export default function AboutPage() {
         </p>
         <div className="space-y-6 text-gray-600">
           <div>
-            <p className="font-semibold text-lg text-blue-700 mb-2">Chess tutor: Give it a question with an answer</p>
+            <h3 className="font-semibold text-lg text-blue-700 mb-2">Chess tutor: Give it a question with an answer</h3>
             <p className="text-lg">
               I wanted an app that could explain why any chess move was good. It gave every move an explanation, but it wasn&apos;t a good teacher. Then I beat a language model at Connect Four and realized I was asking the model to do the thinking. I switched to checkmate puzzles, let the engine and code check each move, and left the model to explain it. <span className="italic">What I took from it: let each tool do the part it&apos;s good at.</span>
             </p>
           </div>
           <div>
-            <p className="font-semibold text-lg text-blue-700 mb-2">Hadith search: Show me where it came from</p>
+            <h3 className="font-semibold text-lg text-blue-700 mb-2">Hadith search: Show me where it came from</h3>
             <p className="text-lg">
               A friend wanted to search hadiths and trace every answer back to its source. I built an assistant that looks up the passages first, then writes its answer from what it found. Each hadith is stored whole with its reference attached, so anyone can check it. <span className="italic">What I took from it: getting the right source in front of the model matters more than which model you pick.</span>
             </p>
@@ -104,7 +104,7 @@ export default function AboutPage() {
         <p className="text-lg mb-6 text-gray-600">
           AI enablement and forward deployed roles, where I can:
         </p>
-        <ul className="list-disc list-inside space-y-2 text-lg text-gray-600">
+        <ul className="list-disc list-outside pl-6 space-y-2 text-lg text-gray-600">
           <li>Work directly with the people and customers who will use what I build</li>
           <li>Get non-technical teams confident with AI agents like Claude Code</li>
           <li>Ship fast, then stay to measure and improve</li>
