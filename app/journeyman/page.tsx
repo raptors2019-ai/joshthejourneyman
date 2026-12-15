@@ -92,7 +92,7 @@ export default async function Home() {
           <p className="eyebrow">02 / Case studies</p>
           <h2>Shipped at Anju Software</h2>
           <p className="lead">
-            In ten months as AI Product Owner, I built five tools for teams
+            In ten months so far as AI Product Owner, I’ve built 5+ tools for teams
             working in clinical trial software.
           </p>
           {anjuCaseStudies.map((item) => (

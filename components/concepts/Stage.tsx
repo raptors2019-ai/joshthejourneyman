@@ -66,16 +66,13 @@ export default function Stage({ paper }: { paper: boolean }) {
           aria-label="Josh Singarayer, back to top"
         >
           {paper ? (
-            <>
-              <svg aria-hidden="true" viewBox="0 0 64 64" className="asterisk">
-                <path
-                  d="M32 7v50M7 32h50M14 14l36 36m0-36L14 50"
-                  stroke="currentColor"
-                  strokeWidth="6"
-                />
-              </svg>{" "}
-              JS.
-            </>
+            <Image
+              className="logoMark"
+              src="/mark.svg"
+              alt=""
+              width={42}
+              height={42}
+            />
           ) : (
             <>
               <AudioLines /> Singarayer
@@ -101,12 +98,13 @@ export default function Stage({ paper }: { paper: boolean }) {
                 <em>Singarayer</em>
               </h1>
               <p>
-                I build software with AI and teach teams how to use it. Most
-                recently, I shipped five tools in ten months at Anju Software.
+                I build software with AI and teach teams how to use it. I’m
+                the AI Product Owner at Anju Software, where I’ve shipped 5+
+                tools in my first ten months.
               </p>
               <div className="launch">
                 <a className="jump" href="#work">
-                  <ArrowDown /> My year at Anju
+                  <ArrowDown /> My 2026 at Anju
                 </a>
                 <a href="https://www.linkedin.com/in/joshuasingarayer/">
                   LinkedIn ↗

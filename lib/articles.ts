@@ -13,13 +13,13 @@ export interface Article {
   videoUrl?: string;
 }
 
-// Articles live in source control alongside their interactive examples.
+// Homepage order, newest first. Articles live in source control alongside their interactive examples.
 const essays = [
-  "claude-for-a-creative-business",
   "t3-code",
+  "claude-for-a-creative-business",
+  "ai-chess-tutor",
   "ai-math-tutor-adaptive-learning",
   "building-a-reliable-islamic-ai-how-rag-solves-llm-hallucinations-with-hadith-data",
-  "ai-chess-tutor",
 ] as const;
 export const localArticle = cache(
   async (slug: string): Promise<Article | undefined> => {

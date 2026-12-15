@@ -40,28 +40,28 @@ export default async function Home() {
           <div className="yearTitle">
             <div className="caption">01 &nbsp; / &nbsp; 2026 in review</div>
             <h2>
-              My year
+              My 2026
               <br />
               at <em>Anju.</em>
             </h2>
             <p>
-              As AI Product Owner at Anju Software, I spent ten months working
-              alongside sales, data operations, support and compliance teams.
-              Together we found the tasks worth automating.
+              I’m the AI Product Owner at Anju Software. Ten months in, here’s
+              what I’ve built and learned so far, working alongside sales, data
+              operations, support and compliance teams.
             </p>
             <div className="tally">
               <span>
-                <b>10</b> months
+                <b>10</b> months so far
               </span>
               <span>
-                <b>5</b> tools shipped
+                <b>5+</b> tools shipped
               </span>
               <span>
                 <b>4</b> teams
               </span>
             </div>
             <Link className="readRecap" href="/anju">
-              Read the full recap <ArrowUpRight size={19} />
+              Read my 2026 review <ArrowUpRight size={19} />
             </Link>
           </div>
           <div className="figures">

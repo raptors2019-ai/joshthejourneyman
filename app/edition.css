@@ -357,9 +357,6 @@
 .publication .colophon a:hover svg {
   transform: translateY(-4px);
 }
-.publication .wordmark:hover .asterisk {
-  transform: rotate(90deg);
-}
 .publication
   :is(
     .stage nav a:not(.wordmark),

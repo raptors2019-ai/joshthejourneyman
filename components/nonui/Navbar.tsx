@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -13,9 +14,7 @@ export default function Navbar() {
     return (
       <header className="paperbar">
         <Link href="/">
-          <span aria-hidden="true" className="paperStar">
-            ✳
-          </span>{" "}
+          <Image src="/mark.svg" alt="" width={32} height={32} />
           Josh Singarayer
         </Link>
         <Link href="/#work">Work</Link>

@@ -803,6 +803,9 @@ body:has(.paperbar) {
   font-weight: 550;
 }
 .paperbar a:first-child {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin-right: auto;
   font:
     italic 28px/1 "Times New Roman",
@@ -835,6 +838,19 @@ body:has(.paperbar) .reading [data-slot="card-content"] {
   }
   .paperbar a:first-child {
     font-size: 19px;
+  }
+}
+@media (max-width: 340px) {
+  .paperbar a:first-child {
+    gap: 7px;
+    font-size: 16px;
+  }
+  .paperbar img {
+    width: 26px;
+    height: 26px;
+  }
+  .paperbar a:last-child {
+    white-space: nowrap;
   }
 }
 
@@ -901,16 +917,4 @@ body:has(.paperbar) .reading [data-slot="card-content"] {
 }
 .essay:hover .experimentArt img {
   transform: scale(1.045);
-}
-
-.paperStar {
-  color: #df401a;
-  font:
-    normal 1em Arial,
-    sans-serif;
-  display: inline-block;
-  transition: transform 0.45s ease-out;
-}
-.paperbar a:hover .paperStar {
-  transform: rotate(90deg);
 }
