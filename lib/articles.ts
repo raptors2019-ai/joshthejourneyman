@@ -18,6 +18,7 @@ const essays = [
   "claude-for-a-creative-business",
   "t3-code",
   "ai-math-tutor-adaptive-learning",
+  "building-a-reliable-islamic-ai-how-rag-solves-llm-hallucinations-with-hadith-data",
 ] as const;
 export const localArticle = cache(
   async (slug: string): Promise<Article | undefined> => {
@@ -46,7 +47,7 @@ async function archive(): Promise<Article[]> {
     );
   }
   return Promise.all(
-    ["ChessTutor", "myIslamRAG"].map(async (file) => {
+    ["ChessTutor"].map(async (file) => {
       const source = await readFile(
         path.join(process.cwd(), "sanityarticles", file + ".md"),
         "utf8",

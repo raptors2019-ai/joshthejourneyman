@@ -70,6 +70,11 @@ export const experiments = {
         "A friend wanted to trace every answer back to a source. I explored how retrieval could help an AI assistant find relevant passages and recognize when it came up empty.",
       color: "#17634d",
       position: "right",
+      demoAfter: 2,
+      tools: ["Next.js", "NestJS", "TypeScript", "Astra DB", "OpenAI"],
+      video: "https://www.youtube.com/embed/pK9_UPUWeh4",
+      cover:
+        "https://cdn.sanity.io/images/nwquiegj/production/eafbe3a41476415da422d00e57efb91a86b219a4-1024x1024.png",
     },
 } satisfies Record<string, Experiment>;
 export function experimentFor(slug: string): Experiment | undefined {
