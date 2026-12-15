@@ -17,8 +17,8 @@ export default function AboutPage() {
       <section className="mb-12">
         <p className="text-lg mb-6 text-gray-600">
           Hi, I&apos;m Josh. I help teams actually use AI. My background is
-          business analysis, and in 2026 I was AI Product Owner at Anju
-          Software, a clinical-trial software company. Over ten months I found
+          business analysis. In 2026, as AI Product Owner at Anju Software, a
+          clinical-trial software company, I found
           manual, repetitive work in sales, data operations, customer support
           and compliance, then designed, built, shipped and ran the tools that
           removed it.

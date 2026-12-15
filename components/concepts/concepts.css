@@ -51,11 +51,9 @@ body:has(.concept) > :is(.mast, footer) {
   font: bold 38px/1 var(--display);
   letter-spacing: -0.09em;
 }
-.wordmark .asterisk {
-  color: var(--accent-color);
+.wordmark .logoMark {
   width: 42px;
   height: 42px;
-  transition: transform 0.48s cubic-bezier(0.2, 0.75, 0.25, 1);
 }
 .concept nav a:hover,
 .concept summary:hover,
@@ -328,9 +326,9 @@ body:has(.concept) > :is(.mast, footer) {
   .concept nav .wordmark {
     font-size: 24px;
   }
-  .wordmark .asterisk {
-    width: 28px;
-    height: 28px;
+  .wordmark .logoMark {
+    width: 32px;
+    height: 32px;
   }
   .signal nav .wordmark {
     font-size: 0;

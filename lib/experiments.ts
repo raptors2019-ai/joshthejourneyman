@@ -22,7 +22,7 @@ export const experiments = {
   "claude-for-a-creative-business": {
     kind: "onboarding",
     dates: "Jul–Nov 2026",
-    title: "How Saph Took Over Her Own Website with Claude",
+    title: "How an Artist Took Over Her Own Website and Business with Claude",
     intro:
       "I helped a friend move her art business off Wix. The part I’m proudest of is that she can now change the site, review the work and publish it herself.",
     color: "#b4205b",

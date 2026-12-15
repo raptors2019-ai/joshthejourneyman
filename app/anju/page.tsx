@@ -4,7 +4,7 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import "./recap.css";
 
 export const metadata = {
-  title: "10 months at Anju · 2026 in review | Josh Singarayer",
+  title: "My 2026 at Anju · Year in review | Josh Singarayer",
   description:
     "Five major projects, what I learned as AI Product Owner at Anju in 2026, and my goals for 2027.",
   robots: { index: false },
@@ -80,7 +80,7 @@ export default function Anju() {
         <div>
           <div className="rubric">2026 in review · AI Product Owner</div>
           <h1>
-            10 months
+            My 2026
             <br />
             <em>at Anju</em>
           </h1>
@@ -126,7 +126,7 @@ export default function Anju() {
         />
         <div className="chapters" id="intro">
           <p>
-            Over ten months as AI Product Owner, I worked on five{" "}
+            This year, as AI Product Owner, I worked on five{" "}
             <strong>major</strong> projects across sales, data operations,
             compliance and customer support.
           </p>
@@ -200,7 +200,7 @@ export default function Anju() {
             </p>
             <h3>Help more people direct their own agents</h3>
             <p>
-              I’d like to take the kind of coaching I did at Anju a step
+              I’d like to take the kind of coaching I did this year a step
               further. I want to help people turn their own expertise into
               instructions and examples an agent can learn from. The real test
               is whether a team can spot a poor result, adjust the way its
@@ -217,7 +217,7 @@ export default function Anju() {
               enough for someone to act on.
             </p>
             <p className="lessonLine">
-              I’ll still start with the question I asked at Anju. What takes the
+              I’ll still start with the question I asked this year. What takes the
               longest, and what would you do with that time back?
             </p>
             <Link href="/#projects">
