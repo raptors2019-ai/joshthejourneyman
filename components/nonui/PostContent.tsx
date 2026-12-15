@@ -39,6 +39,11 @@ export default function PostContent({
       sections.push({ title: heading, markdown: body.join("\n"), blocks: [] });
     }
   }
+  // The technical detail sits in a collapsed section after the story.
+  const buildNotes =
+    sections[sections.length - 1].title === "How it’s built"
+      ? sections.pop()?.markdown
+      : undefined;
   const habitsUpdate = post.habitsUpdate;
   const words = [post.markdown ?? toPlainText(blocks), habitsUpdate ?? ""]
     .join(" ")
@@ -148,7 +153,11 @@ export default function PostContent({
                   </figcaption>
                 </figure>
               )}
-              {experiment && i === Math.min(1, sections.length - 1) && (
+              {experiment && i ===
+                Math.min(
+                  experiment.demoAfter ?? 1,
+                  sections.length - 1,
+                ) && (
                 <div id="example">
                   <ExperimentDemo kind={experiment.kind} />
                 </div>
@@ -171,6 +180,12 @@ export default function PostContent({
               )}
             </div>
           ))}
+          {buildNotes && (
+            <details className="notesBox">
+              <summary>How it’s built</summary>
+              <Markdown>{buildNotes}</Markdown>
+            </details>
+          )}
           {post.problem || post.hypothesis || post.learnings?.length ? (
             <details className="notesBox">
               <summary>Project notes</summary>

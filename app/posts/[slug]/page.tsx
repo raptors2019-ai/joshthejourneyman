@@ -78,7 +78,11 @@ export async function generateMetadata({
     openGraph: {
       title: experiment?.title ?? post.title,
       description: experiment?.intro ?? post.summary,
-      images: post.thumbnail ? [{ url: urlFor(post.thumbnail).url() }] : [],
+      images: experiment?.cover
+        ? [{ url: experiment.cover }]
+        : post.thumbnail
+          ? [{ url: urlFor(post.thumbnail).url() }]
+          : [],
     },
   };
 }

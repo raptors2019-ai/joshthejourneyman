@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { cache } from "react";
-import { experiments } from "./experiments";
+import { experiments, type Experiment } from "./experiments";
 import { client } from "./sanity";
 
 export interface Article {
@@ -9,20 +9,33 @@ export interface Article {
   slug: string;
   summary: string;
   markdown?: string;
+  techStack?: string[];
+  videoUrl?: string;
 }
 
 // Keep new essays in source control alongside their interactive examples.
-const essays = ["claude-for-a-creative-business", "t3-code"] as const;
+const essays = [
+  "claude-for-a-creative-business",
+  "t3-code",
+  "ai-math-tutor-adaptive-learning",
+] as const;
 export const localArticle = cache(
   async (slug: string): Promise<Article | undefined> => {
     const key = essays.find((name) => name === slug);
     if (!key) return;
-    const entry = experiments[key];
+    const entry: Experiment = experiments[key];
     const markdown = await readFile(
       path.join(process.cwd(), "writing", key + ".md"),
       "utf8",
     );
-    return { slug: key, title: entry.title, summary: entry.intro, markdown };
+    return {
+      slug: key,
+      title: entry.title,
+      summary: entry.intro,
+      markdown,
+      techStack: entry.tools,
+      videoUrl: entry.video,
+    };
   },
 );
 
@@ -33,7 +46,7 @@ async function archive(): Promise<Article[]> {
     );
   }
   return Promise.all(
-    ["ChessTutor", "MathTutor_v2", "myIslamRAG"].map(async (file) => {
+    ["ChessTutor", "myIslamRAG"].map(async (file) => {
       const source = await readFile(
         path.join(process.cwd(), "sanityarticles", file + ".md"),
         "utf8",
