@@ -4,9 +4,9 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import "./recap.css";
 
 export const metadata = {
-  title: "My 2026 at Anju · Year in review | Josh Singarayer",
+  title: "My 2026 at Anju · 10 months in | Josh Singarayer",
   description:
-    "Five major projects, what I learned as AI Product Owner at Anju in 2026, and my goals for 2027.",
+    "What I’ve built and learned in my first ten months as AI Product Owner at Anju, and my goals for 2027.",
   robots: { index: false },
 };
 
@@ -126,9 +126,11 @@ export default function Anju() {
         />
         <div className="chapters" id="intro">
           <p>
-            This year, as AI Product Owner, I worked on five{" "}
+            I’m ten months into my role as AI Product Owner. So far, I’ve
+            worked on five{" "}
             <strong>major</strong> projects across sales, data operations,
-            compliance and customer support.
+            compliance and customer support. This is what I built this year and
+            what I’m taking with me into the next one.
           </p>
           <p>
             Looking back on 2026, two moments stand out. The data operations

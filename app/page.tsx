@@ -45,19 +45,19 @@ export default async function Home() {
               at <em>Anju.</em>
             </h2>
             <p>
-              A look back at my year as AI Product Owner at Anju Software. I
-              worked alongside sales, data operations, support and compliance
-              teams to find the tasks worth automating.
+              I’m the AI Product Owner at Anju Software. Ten months in, here’s
+              what I’ve built and learned so far, working alongside sales, data
+              operations, support and compliance teams.
             </p>
             <div className="tally">
+              <span>
+                <b>10</b> months so far
+              </span>
               <span>
                 <b>5+</b> tools shipped
               </span>
               <span>
                 <b>4</b> teams
-              </span>
-              <span>
-                <b>80</b> AI community members
               </span>
             </div>
             <Link className="readRecap" href="/anju">

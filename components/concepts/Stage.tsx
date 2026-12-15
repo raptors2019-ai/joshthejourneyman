@@ -98,8 +98,9 @@ export default function Stage({ paper }: { paper: boolean }) {
                 <em>Singarayer</em>
               </h1>
               <p>
-                I build software with AI and teach teams how to use it. In
-                2026, I shipped 5+ tools for teams at Anju Software.
+                I build software with AI and teach teams how to use it. I’m
+                the AI Product Owner at Anju Software, where I’ve shipped 5+
+                tools in my first ten months.
               </p>
               <div className="launch">
                 <a className="jump" href="#work">

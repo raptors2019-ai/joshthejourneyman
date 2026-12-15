@@ -17,11 +17,11 @@ export default function AboutPage() {
       <section className="mb-12">
         <p className="text-lg mb-6 text-gray-600">
           Hi, I&apos;m Josh. I help teams actually use AI. My background is
-          business analysis. In 2026, as AI Product Owner at Anju Software, a
-          clinical-trial software company, I found
-          manual, repetitive work in sales, data operations, customer support
-          and compliance, then designed, built, shipped and ran the tools that
-          removed it.
+          business analysis, and I&apos;m the AI Product Owner at Anju
+          Software, a clinical-trial software company. In my first ten months,
+          I&apos;ve looked for manual, repetitive work in sales, data
+          operations, customer support and compliance, then designed, built and
+          shipped tools to take it off people&apos;s plates.
         </p>
         <p className="text-lg mb-6 text-gray-600">
           A proposal generator cut proposal prep from an estimated 25 to 30

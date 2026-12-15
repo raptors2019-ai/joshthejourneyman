@@ -918,4 +918,3 @@ body:has(.paperbar) .reading [data-slot="card-content"] {
 .essay:hover .experimentArt img {
   transform: scale(1.045);
 }
-
