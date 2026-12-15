@@ -4,7 +4,7 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   outputFileTracingRoot: process.cwd(),
   outputFileTracingIncludes: {
-    "/posts/\\[slug\\]": ["./writing/*.md", "./sanityarticles/*.md"],
+    "/posts/\\[slug\\]": ["./writing/*.md"],
   },
   transpilePackages: ["framer-motion"],
   images: {

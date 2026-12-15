@@ -85,9 +85,9 @@ export default function AboutPage() {
         </p>
         <div className="space-y-6 text-gray-600">
           <div>
-            <p className="font-semibold text-lg text-blue-700 mb-2">ChessTutor: Learning LLM Limitations</p>
-            <p className="text-lg mb-4">
-              My initial hypothesis was bold: &quot;LLMs can explain why any chess move is good.&quot; I built an app that took any chess position and generated explanations using OpenAI and Stockfish. But user feedback revealed a fundamental flaw—LLMs predict text, they don&apos;t think strategically. A move&apos;s value in chess is tied to long-term plans and reactions that LLMs struggle to articulate. This failure was the breakthrough. Instead of fighting the limitation, I pivoted: focus on constrained domains (chess puzzles with a single verifiable goal: checkmate). The result? A more focused, valuable learning tool. <span className="italic">Key lesson: Understand your technology&apos;s true capabilities, not the hype.</span>
+            <p className="font-semibold text-lg text-blue-700 mb-2">Chess tutor: Give it a question with an answer</p>
+            <p className="text-lg">
+              I wanted an app that could explain why any chess move was good. It gave every move an explanation, but it wasn&apos;t a good teacher. Then I beat a language model at Connect Four and realized I was asking the model to do the thinking. I switched to checkmate puzzles, let the engine and code check each move, and left the model to explain it. <span className="italic">What I took from it: let each tool do the part it&apos;s good at.</span>
             </p>
           </div>
           <div>

@@ -47,6 +47,11 @@ export const experiments = {
       "In 2025, I built a tutor to explain the best move. In 2026, I built Habits Chess Coach to answer a question I keep asking after my own games. What should I practice next?",
     color: "#b93613",
     position: "left",
+    demoAfter: 2,
+    tools: ["React", "Vite", "Express", "Stockfish", "Postgres", "OpenAI"],
+    video: "https://youtu.be/EJWNqiwB780",
+    cover:
+      "https://cdn.sanity.io/images/nwquiegj/production/f3c3b7041b37f470eb34c758a37dd06bd2af9967-1024x1536.png",
   },
   "ai-math-tutor-adaptive-learning": {
     kind: "math",
