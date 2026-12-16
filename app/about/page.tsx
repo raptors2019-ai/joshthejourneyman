@@ -2,7 +2,7 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "About Josh | AI Enabler & Forward Deployed Builder",
+  title: "About Josh | Forward-Deployed AI Builder",
   description:
     "Josh Singarayer helps teams adopt AI by building tools next to the people who use them, and measuring whether they work.",
 };
@@ -100,9 +100,9 @@ export default function AboutPage() {
       </section>
 
       <section className="mb-12">
-        <h2 className="text-3xl font-bold mb-4 text-blue-700">What I&apos;m Looking For</h2>
+        <h2 className="text-3xl font-bold mb-4 text-blue-700">How I Like to Work</h2>
         <p className="text-lg mb-6 text-gray-600">
-          AI enablement and forward deployed roles, where I can:
+          I do my best work when I can:
         </p>
         <ul className="list-disc list-outside pl-6 space-y-2 text-lg text-gray-600">
           <li>Work directly with the people and customers who will use what I build</li>
@@ -113,8 +113,8 @@ export default function AboutPage() {
       </section>
 
       <p className="text-lg  text-gray-600">
-        If you&apos;re hiring for AI enablement, forward deployed or AI product
-        roles, or want help getting your team to use AI, I&apos;d love to talk.
+        If you&apos;re working on getting a team to use AI, I&apos;d love to
+        compare notes.
       </p>
     </div>
   );
