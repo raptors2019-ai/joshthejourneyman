@@ -24,7 +24,7 @@ export const experiments = {
     dates: "Jul–Nov 2026",
     title: "How an Artist Took Over Her Own Website and Business with Claude",
     intro:
-      "I helped a friend move her art business off Wix. The part I’m proudest of is that she can now change the site, review the work and publish it herself.",
+      "I helped a friend move her art business off Squarespace. The part I’m proudest of is that she can now change the site, review the work and publish it herself.",
     color: "#b4205b",
     position: "left",
     art: "/fieldnotes.png",
