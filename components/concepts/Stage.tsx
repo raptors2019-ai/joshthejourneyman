@@ -91,7 +91,7 @@ export default function Stage({ paper }: { paper: boolean }) {
         <>
           <div className="spread">
             <div>
-              <div className="caption">AI Builder &amp; Enabler</div>
+              <div className="caption">Forward-Deployed AI Builder</div>
               <h1>
                 Josh
                 <br />
@@ -133,9 +133,7 @@ export default function Stage({ paper }: { paper: boolean }) {
       ) : (
         <>
           <div className="signal-copy">
-            <div className="caption">
-              AI Enabler &nbsp; / &nbsp; Forward Deployed Builder
-            </div>
+            <div className="caption">Forward-Deployed AI Builder</div>
             <h1>Josh Singarayer</h1>
             <p>I turn manual work into AI tools that teams use every day.</p>
             <a className="jump" href="#projects">

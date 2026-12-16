@@ -21,7 +21,7 @@ export default async function Home() {
         <Valley />
         <div className="wrap intro">
           <p className="eyebrow">
-            <span className="star" /> AI Enabler · Forward Deployed Builder
+            <span className="star" /> Forward-Deployed AI Builder
           </p>
           <h1>
             Josh

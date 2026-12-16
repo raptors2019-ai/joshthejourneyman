@@ -130,8 +130,8 @@ export default async function Home() {
         </h2>
         <p>
           I started in business analysis. Today I build AI products and teach
-          teams how to use them. I’m interested in AI enablement, product and
-          forward deployed roles where I can work directly with users.
+          teams how to use them. I’m happiest working directly with the people
+          who’ll use what I build.
         </p>
         <div className="contactActions">
           <a href={emailLink}>Email Josh <span aria-hidden="true">↗</span></a>

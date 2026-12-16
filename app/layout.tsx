@@ -12,11 +12,11 @@ import { AnalyticsProvider } from "@/components/nonui/AnalyticsProvider";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://josh-si.netlify.app"),
-  title: "Josh Singarayer | AI Builder & Enabler",
+  title: "Josh Singarayer | Forward-Deployed AI Builder",
   description:
     "I help teams actually use AI: tools shipped for sales, data operations, support and compliance, built with Claude, Claude Code and the latest models.",
   openGraph: {
-    title: "Joshua Singarayer | AI Builder & Enabler",
+    title: "Joshua Singarayer | Forward-Deployed AI Builder",
     description:
       "Tools that teams use every week, built with Claude, Claude Code and the latest models, and measured against a baseline.",
     url: "https://josh-si.netlify.app/",
