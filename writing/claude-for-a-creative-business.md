@@ -1,6 +1,6 @@
 My friend [Saphera Peters](https://www.sapherapeters.com/) is an illustrator who runs her own art business. Saph knew exactly how she wanted people to experience her work. Getting her website to look that way was another story.
 
-She was paying more than she wanted to for Wix, and changes that seemed simple to her were often a pain to make. She didn’t have much of a technical background. If we built her a new site and she had to come to me every time she wanted to change something, we’d have traded one headache for another.
+She was paying more than she wanted to for Squarespace, and changes that seemed simple to her were often a pain to make. She didn’t have much of a technical background. If we built her a new site and she had to come to me every time she wanted to change something, we’d have traded one headache for another.
 
 So when we sat down together, I wanted to figure out two things. What did she wish she could change about the site? And which of those changes would she be excited to try herself?
 
